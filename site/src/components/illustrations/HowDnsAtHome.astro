@@ -1,0 +1,155 @@
+---
+// Inside the house, the home device looks the name up in its own directory and dials the site itself; the datacenter sits dimmed and unplugged. Drawn for a var(--surface-2) tile.
+---
+<svg class="ill" viewBox="0 0 480 360" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="HowDnsAtHome-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="var(--amber)" stop-opacity="0.55" />
+      <stop offset="1" stop-color="var(--amber)" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <path class="ground" d="M0 312c90 -6 200 4 300 0s130 -4 180 0V360H0z" />
+
+  <!-- house shell, 3/4 -->
+  <path class="side" d="M290 124l24 -14v188l-24 14z" />
+  <path class="roof-side" d="M165 44l24 -14 140 92 -24 14z" />
+  <rect class="front" x="40" y="124" width="250" height="188" />
+  <path class="roof" d="M24 130 165 40 306 130 296 136 165 54 34 136z" />
+  <path class="roof-in" d="M34 136 165 54 296 136z" />
+  <path class="shingle" d="M84 112h30M128 86h26M196 82h30M230 104h30M108 98h18" />
+
+  <!-- cutaway room -->
+  <rect class="room" x="54" y="138" width="222" height="164" />
+  <rect class="floor" x="54" y="294" width="222" height="8" />
+  <!-- window the call goes out through -->
+  <rect class="win" x="236" y="152" width="34" height="34" rx="2" />
+  <path class="win-bar" d="M253 152v34M236 169h34" />
+  <!-- picture frame and a wall clock, for life -->
+  <rect class="frame" x="76" y="160" width="26" height="20" rx="1" transform="rotate(-4 89 170)" />
+  <path class="frame-in" d="M80 176l7 -8 5 5 4 -4 5 6" transform="rotate(-4 89 170)" />
+
+  <!-- table -->
+  <rect class="table" x="72" y="250" width="186" height="7" rx="1.5" />
+  <path class="table-side" d="M258 250l6 -4v7l-6 4z" />
+  <path class="leg" d="M82 257v37M246 257v37" />
+
+  <!-- glow around the board -->
+  <ellipse cx="118" cy="240" rx="44" ry="26" fill="url(#HowDnsAtHome-glow)" />
+  <!-- the home device -->
+  <g transform="rotate(-4 116 244)">
+    <path class="pcb-top" d="M92 248l44 -2 10 -6 -44 2z" />
+    <path class="pcb-edge" d="M92 248l44 -2v5l-44 2z" />
+    <path class="pcb-side" d="M136 246l10 -6v5l-10 6z" />
+    <rect class="chip" x="106" y="241" width="10" height="4" />
+    <circle class="led" cx="138" cy="242" r="1.8" />
+  </g>
+  <path class="cable" d="M94 252c-6 10 -14 12 -12 38" />
+
+  <!-- the directory, open on the table -->
+  <path class="book-back" d="M160 250l40 -4 42 4 -2 4 -40 -3 -40 3z" />
+  <path class="page-l" d="M162 248l38 -4 -2 -32 -38 5z" />
+  <path class="page-r" d="M200 244l40 4 2 -30 -40 -6z" />
+  <path class="spine" d="M200 244l-2 -32" />
+  <path class="row" d="M166 241l28 -3M166 234l26 -3M165 227l28 -3M205 229l30 4M204 236l20 3" />
+  <path class="hit" d="M204 220l32 4 -1 6 -31 -4z" />
+  <!-- dotted ask from device to directory -->
+  <path class="ask" d="M140 236c6 -12 14 -16 22 -16" />
+
+  <!-- magnifier hovering over the found entry -->
+  <g class="mag">
+    <path class="mag-handle" d="M232 206l14 -14" />
+    <circle class="mag-rim" cx="224" cy="214" r="11" />
+    <circle class="mag-glass" cx="224" cy="214" r="8" />
+    <path class="mag-hi" d="M219 209a6 6 0 0 1 6 -2" />
+  </g>
+
+  <!-- the call out: device, through the window, to the site -->
+  <path class="call" d="M142 240C168 198 208 168 252 168S320 176 344 184" />
+  <path class="call-head" d="M350 186l-12 -8 -1 10z" />
+
+  <!-- the site -->
+  <g transform="rotate(3 400 186)">
+    <rect class="site-edge" x="352" y="154" width="112" height="70" rx="5" />
+    <rect class="site" x="348" y="150" width="112" height="70" rx="5" />
+    <rect class="site-bar" x="348" y="150" width="112" height="14" rx="5" />
+    <rect class="site-bar" x="348" y="158" width="112" height="6" />
+    <circle class="dot" cx="356" cy="157" r="2" /><circle class="dot" cx="363" cy="157" r="2" /><circle class="dot" cx="370" cy="157" r="2" />
+    <circle class="fav" cx="362" cy="180" r="6" />
+    <text class="tag" x="373" y="184">reddit.com</text>
+    <path class="line" d="M358 198h70M358 207h52" />
+  </g>
+
+  <!-- the datacenter: dimmed, unplugged, out of the picture -->
+  <g class="dc">
+    <path class="dc-side" d="M434 246l12 -7v74l-12 7z" />
+    <path class="dc-top" d="M384 246l12 -7h50l-12 7z" />
+    <rect class="dc-front" x="384" y="246" width="50" height="74" rx="1.5" />
+    <path class="dc-unit" d="M390 256h38M390 268h38M390 280h38M390 292h38M390 304h38" />
+    <path class="plug" d="M384 300c-14 4 -20 14 -36 12 -10 -2 -14 6 -22 6" />
+    <rect class="plug-end" x="318" y="314" width="10" height="7" rx="1.5" transform="rotate(-10 323 317)" />
+  </g>
+  <path class="zz" d="M452 258h7l-7 8h7M464 246h5l-5 6h5" />
+</svg>
+
+<style>
+  .ill { display: block; width: 100%; height: auto; }
+  .ground { fill: color-mix(in oklab, var(--wine-soft) 30%, var(--surface-2)); }
+  .front { fill: color-mix(in oklab, var(--teal-soft) 55%, var(--surface)); }
+  .side { fill: color-mix(in oklab, var(--teal-soft) 60%, var(--teal)); }
+  .roof { fill: var(--wine); }
+  .roof-side { fill: color-mix(in oklab, var(--wine) 70%, black); }
+  .roof-in { fill: color-mix(in oklab, var(--wine-soft) 55%, var(--surface-2)); }
+  .shingle { stroke: var(--wine); stroke-width: 2; stroke-linecap: round; opacity: 0.3; }
+  .room { fill: var(--cream); }
+  .floor { fill: color-mix(in oklab, var(--wine-soft) 70%, var(--wine)); }
+  .win { fill: color-mix(in oklab, var(--teal-soft) 40%, var(--surface)); stroke: var(--teal); stroke-width: 2; }
+  .win-bar { stroke: var(--teal); stroke-width: 1.5; }
+  .frame { fill: var(--surface); stroke: var(--wine); stroke-width: 2; }
+  .frame-in { fill: none; stroke: var(--ok); stroke-width: 1.4; stroke-linejoin: round; }
+  .table { fill: color-mix(in oklab, var(--wine-soft) 60%, var(--wine)); }
+  .table-side { fill: var(--wine); }
+  .leg { stroke: var(--wine); stroke-width: 4; stroke-linecap: round; }
+  .pcb-top { fill: color-mix(in oklab, var(--ok) 75%, var(--teal-line)); }
+  .pcb-edge { fill: color-mix(in oklab, var(--ok) 70%, black); }
+  .pcb-side { fill: color-mix(in oklab, var(--ok) 50%, black); }
+  .chip { fill: var(--ink); }
+  .led { fill: var(--amber); stroke: color-mix(in oklab, var(--amber) 50%, var(--wine)); stroke-width: 0.6; }
+  .cable { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; }
+  .book-back { fill: var(--teal); }
+  .page-l { fill: var(--surface); stroke: var(--muted); stroke-width: 0.8; }
+  .page-r { fill: color-mix(in oklab, var(--surface-2) 60%, var(--surface)); stroke: var(--muted); stroke-width: 0.8; }
+  .spine { stroke: var(--muted); stroke-width: 1; }
+  .row { stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; opacity: 0.55; }
+  .hit { fill: var(--amber); }
+  .ask { fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-dasharray: 2 3; stroke-linecap: round; }
+  .mag { animation: HowDnsAtHome-hover 4.4s ease-in-out infinite; }
+  .mag-handle { stroke: var(--wine); stroke-width: 5; stroke-linecap: round; }
+  .mag-rim { fill: var(--ink); }
+  .mag-glass { fill: color-mix(in oklab, var(--teal-soft) 50%, var(--surface)); opacity: 0.85; }
+  .mag-hi { fill: none; stroke: var(--surface); stroke-width: 1.6; stroke-linecap: round; }
+  .call { fill: none; stroke: color-mix(in oklab, var(--amber) 70%, var(--wine)); stroke-width: 2.4; stroke-dasharray: 5 5; stroke-linecap: round; }
+  .call-head { fill: color-mix(in oklab, var(--amber) 70%, var(--wine)); }
+  .site { fill: var(--surface); stroke: var(--ink); stroke-width: 1.3; }
+  .site-edge { fill: var(--ink); opacity: 0.18; }
+  .site-bar { fill: color-mix(in oklab, var(--teal-soft) 60%, var(--surface)); }
+  .dot { fill: var(--muted); opacity: 0.6; }
+  .fav { fill: var(--wine); }
+  .tag { font-family: var(--mono); font-size: 10.5px; fill: var(--ink); }
+  .line { stroke: var(--muted); stroke-width: 3; stroke-linecap: round; opacity: 0.35; }
+  .dc { opacity: 0.4; }
+  .dc-front { fill: var(--muted); }
+  .dc-side { fill: var(--ink); }
+  .dc-top { fill: color-mix(in oklab, var(--muted) 50%, var(--surface)); }
+  .dc-unit { stroke: var(--ink); stroke-width: 7; opacity: 0.5; }
+  .plug { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; }
+  .plug-end { fill: var(--ink); }
+  .zz { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; opacity: 0.7; }
+
+  @keyframes HowDnsAtHome-hover {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-3px, 2px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mag { animation: none; }
+  }
+</style>

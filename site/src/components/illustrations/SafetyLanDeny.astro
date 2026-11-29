@@ -1,0 +1,188 @@
+---
+// Cutaway of a home: the exit device reaches the internet through the roof; its requests toward the LAN bounce off a brick wall. Drawn for a var(--teal-deep) tile.
+---
+<svg class="ill" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="SafetyLanDeny-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="var(--amber)" stop-opacity="0.55" />
+      <stop offset="1" stop-color="var(--amber)" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- sky -->
+  <g class="star">
+    <circle cx="190" cy="34" r="1.3" /><circle cx="262" cy="22" r="0.9" /><circle cx="470" cy="30" r="1.1" />
+    <circle cx="540" cy="76" r="0.8" /><circle cx="612" cy="40" r="1.4" /><circle cx="28" cy="140" r="0.9" />
+    <circle cx="140" cy="118" r="0.7" /><circle cx="420" cy="62" r="0.7" /><circle cx="22" cy="28" r="1" />
+  </g>
+  <path class="moon" d="M560 38a20 20 0 1 0 22 28a16 16 0 1 1 -22 -28z" />
+
+  <!-- the internet: a globe out in the sky -->
+  <circle cx="80" cy="64" r="44" fill="url(#SafetyLanDeny-glow)" />
+  <g transform="rotate(-12 80 64)">
+    <circle class="globe" cx="80" cy="64" r="25" />
+    <path class="globe-shade" d="M80 39a25 25 0 0 1 0 50a14 25 0 0 0 0 -50z" />
+    <ellipse class="globe-ln" cx="80" cy="64" rx="11" ry="25" />
+    <path class="globe-ln" d="M55 64h50M59 51h42M59 77h42" />
+  </g>
+
+  <!-- ground -->
+  <path class="ground" d="M0 356c60 -6 120 4 190 0s150 -8 240 -2 140 6 210 -2V400H0z" />
+  <path class="ground-dark" d="M0 380c90 -4 180 6 300 2s220 -6 340 0V400H0z" />
+
+  <!-- house shell: side wall and back roof plane give the 3/4 turn -->
+  <path class="side" d="M560 186 600 166V340L560 360z" />
+  <path class="roof-side" d="M355 70 397 50 622 166 580 186z" />
+  <rect class="front" x="150" y="182" width="410" height="178" />
+  <path class="roof" d="M126 188 355 68 584 188 572 194 355 82 138 194z" />
+  <path class="roof-fill" d="M138 194 355 82 572 194z" />
+  <!-- shingles, hand spaced -->
+  <path class="shingle" d="M188 168h40M252 136h36M300 112h22M372 104h44M414 128h52M470 156h48M236 150h28M330 128h30" />
+
+  <!-- cutaway interior -->
+  <rect class="room" x="166" y="198" width="378" height="146" />
+  <rect class="room-back" x="166" y="198" width="378" height="22" />
+  <rect class="floor" x="166" y="334" width="378" height="12" />
+
+  <!-- vent where the exit leaves through the roof -->
+  <g transform="rotate(-27 224 140)">
+    <rect class="vent" x="212" y="133" width="24" height="12" rx="2" />
+  </g>
+
+  <!-- exit room: shelf, board, amber path up and out -->
+  <path class="path-home" d="M222 294V176C222 128 168 100 112 80" />
+  <path class="path-home-dash" d="M222 294V176C222 128 168 100 112 80" />
+  <circle class="glow" cx="222" cy="302" r="46" fill="url(#SafetyLanDeny-glow)" />
+  <rect class="shelf" x="184" y="314" width="78" height="6" rx="1.5" />
+  <path class="shelf-side" d="M262 314l6 -3v6l-6 3z" />
+  <g transform="rotate(-3 222 304)">
+    <path class="pcb-top" d="M196 306l46 -2 10 -6 -46 2z" />
+    <path class="pcb-edge" d="M196 306l46 -2v5l-46 2z" />
+    <path class="pcb-side" d="M242 304l10 -6v5l-10 6z" />
+    <rect class="chip" x="212" y="299" width="10" height="4" />
+    <rect class="chip" x="228" y="298" width="7" height="3" />
+    <circle class="led" cx="244" cy="300" r="1.8" />
+  </g>
+  <!-- cable slack down to the floor -->
+  <path class="cable" d="M200 310c-4 12 -14 10 -12 24" />
+
+  <!-- requests toward the LAN, refused at the wall -->
+  <path class="req" d="M236 292c22 -8 40 -14 62 -14" />
+  <path class="req" d="M240 306c20 4 36 10 58 12" />
+  <path class="bounce" d="M296 280c-10 -8 -20 -10 -30 -6" />
+  <path class="bounce" d="M296 316c-8 8 -18 12 -28 10" />
+
+  <!-- the barrier wall -->
+  <rect class="brick-shade" x="314" y="198" width="18" height="136" />
+  <rect class="brick" x="300" y="198" width="16" height="136" />
+  <path class="mortar" d="M300 212h32M300 228h32M300 244h32M300 260h32M300 276h32M300 292h32M300 308h32M300 324h32
+    M308 198v14M322 212v16M308 228v16M322 244v16M310 260v16M322 276v16M308 292v16M322 308v16" />
+  <g class="burst">
+    <path d="M300 278l-7 -6 3 7 -8 1 8 3 -4 7 7 -5 1 8z" />
+    <path d="M300 317l-6 -7 2 8 -8 0 8 3 -3 7 6 -5 2 7z" />
+  </g>
+
+  <!-- LAN room, behind the wall -->
+  <g class="lan">
+    <!-- window with a sliver of night -->
+    <rect class="win" x="468" y="222" width="46" height="34" rx="2" />
+    <path class="win-bar" d="M491 222v34M468 239h46" />
+    <!-- router on a wall shelf -->
+    <rect class="shelf" x="348" y="252" width="66" height="5" rx="1.5" />
+    <path class="dev-top" d="M356 246h44l6 -4h-44z" />
+    <rect class="dev" x="356" y="246" width="44" height="8" rx="1" />
+    <path class="dev-side" d="M400 246l6 -4v8l-6 4z" />
+    <path class="antenna" d="M362 244l-5 -22M394 243l7 -20" />
+    <circle class="led-g" cx="366" cy="250" r="1.2" /><circle class="led-g" cx="372" cy="250" r="1.2" /><circle class="led-g" cx="378" cy="250" r="1.2" />
+    <!-- desk and laptop -->
+    <rect class="desk" x="418" y="298" width="96" height="6" rx="1" />
+    <path class="desk-leg" d="M424 304v30M508 304v30" />
+    <g transform="rotate(-4 460 290)">
+      <path class="lap-screen" d="M444 296l4 -28h34l-4 28z" />
+      <path class="lap-glass" d="M449 292l3 -21h27l-3 21z" />
+      <path class="lap-base" d="M438 298h44l6 -3h-44z" />
+    </g>
+    <!-- mug -->
+    <rect class="mug" x="494" y="288" width="8" height="10" rx="1.5" />
+    <path class="mug-h" d="M502 291c4 0 4 5 0 5" />
+    <!-- NAS on the floor -->
+    <path class="dev-top" d="M520 280h16l5 -4h-16z" />
+    <rect class="dev" x="520" y="280" width="16" height="54" rx="1.5" />
+    <path class="dev-side" d="M536 280l5 -4v54l-5 4z" />
+    <path class="slot" d="M523 288h10M523 296h10M523 304h10M523 312h10" />
+    <circle class="led-g" cx="530" cy="326" r="1.2" />
+    <!-- plant -->
+    <path class="pot" d="M344 334l2 -14h16l2 14z" />
+    <path class="leaf" d="M354 320c-10 -6 -14 -18 -8 -26 4 8 8 14 8 26z" />
+    <path class="leaf" d="M354 320c6 -10 16 -14 22 -10 -6 4 -12 8 -22 10z" />
+    <path class="leaf leaf-2" d="M354 320c-2 -12 2 -22 8 -26 2 10 -2 18 -8 26z" />
+  </g>
+
+  <text class="tag" x="300" y="191">LAN</text>
+</svg>
+
+<style>
+  .ill { display: block; width: 100%; height: auto; }
+  .star { fill: var(--cream); opacity: 0.6; }
+  .moon { fill: var(--cream); opacity: 0.85; }
+  .globe { fill: color-mix(in oklab, var(--teal-line) 55%, var(--teal)); }
+  .globe-shade { fill: var(--teal); opacity: 0.55; }
+  .globe-ln { fill: none; stroke: var(--teal-deep); stroke-width: 1.1; opacity: 0.55; }
+  .ground { fill: color-mix(in oklab, var(--teal) 70%, var(--teal-deep)); }
+  .ground-dark { fill: color-mix(in oklab, var(--teal-deep) 70%, black); opacity: 0.6; }
+  .front { fill: color-mix(in oklab, var(--teal-soft) 30%, var(--teal)); }
+  .side { fill: color-mix(in oklab, var(--teal) 75%, black); }
+  .roof { fill: color-mix(in oklab, var(--wine) 80%, var(--wine-soft)); }
+  .roof-fill { fill: color-mix(in oklab, var(--teal-deep) 85%, black); }
+  .roof-side { fill: var(--wine); }
+  .shingle { fill: none; stroke: color-mix(in oklab, var(--wine-soft) 35%, var(--wine)); stroke-width: 2.2; stroke-linecap: round; opacity: 0.7; }
+  .room { fill: color-mix(in oklab, var(--teal-deep) 80%, var(--teal)); }
+  .room-back { fill: color-mix(in oklab, var(--teal-deep) 70%, black); opacity: 0.5; }
+  .floor { fill: color-mix(in oklab, var(--wine-soft) 25%, var(--teal)); }
+  .vent { fill: var(--teal-deep); stroke: var(--amber); stroke-width: 1.6; }
+  .path-home { fill: none; stroke: var(--amber); stroke-width: 7; stroke-linecap: round; opacity: 0.18; }
+  .path-home-dash { fill: none; stroke: var(--amber); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1 7; }
+  .glow { transform-box: fill-box; transform-origin: center; animation: SafetyLanDeny-pulse 4.6s ease-in-out infinite; }
+  .shelf { fill: color-mix(in oklab, var(--wine-soft) 55%, var(--wine)); }
+  .shelf-side { fill: var(--wine); }
+  .pcb-top { fill: color-mix(in oklab, var(--ok) 75%, var(--teal-line)); }
+  .pcb-edge { fill: color-mix(in oklab, var(--ok) 70%, black); }
+  .pcb-side { fill: color-mix(in oklab, var(--ok) 50%, black); }
+  .chip { fill: var(--ink); }
+  .led { fill: var(--amber); }
+  .cable { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; }
+  .req { fill: none; stroke: var(--amber); stroke-width: 1.6; stroke-dasharray: 3 4; stroke-linecap: round; opacity: 0.8; }
+  .bounce { fill: none; stroke: var(--bad); stroke-width: 1.3; stroke-linecap: round; opacity: 0.9; }
+  .burst { fill: var(--bad); }
+  .brick { fill: color-mix(in oklab, var(--wine-soft) 45%, var(--bad)); }
+  .brick-shade { fill: color-mix(in oklab, var(--bad) 45%, var(--wine)); }
+  .mortar { fill: none; stroke: color-mix(in oklab, var(--wine) 70%, black); stroke-width: 1; opacity: 0.6; }
+  .lan { opacity: 0.88; }
+  .win { fill: color-mix(in oklab, var(--teal-deep) 60%, black); stroke: var(--teal-line); stroke-width: 1.5; }
+  .win-bar { stroke: var(--teal-line); stroke-width: 1.2; }
+  .dev { fill: color-mix(in oklab, var(--teal-soft) 70%, var(--cream)); }
+  .dev-top { fill: var(--cream); }
+  .dev-side { fill: color-mix(in oklab, var(--teal-soft) 50%, var(--teal)); }
+  .antenna { stroke: var(--teal-soft); stroke-width: 2.2; stroke-linecap: round; }
+  .led-g { fill: var(--ok); }
+  .slot { stroke: var(--teal); stroke-width: 1.3; stroke-linecap: round; opacity: 0.6; }
+  .desk { fill: color-mix(in oklab, var(--wine-soft) 60%, var(--wine)); }
+  .desk-leg { stroke: var(--wine); stroke-width: 3; stroke-linecap: round; }
+  .lap-screen { fill: color-mix(in oklab, var(--teal-soft) 60%, var(--teal)); }
+  .lap-glass { fill: color-mix(in oklab, var(--teal-deep) 60%, black); }
+  .lap-base { fill: var(--teal-soft); }
+  .mug { fill: var(--cream); }
+  .mug-h { fill: none; stroke: var(--cream); stroke-width: 1.5; }
+  .pot { fill: color-mix(in oklab, var(--bad) 60%, var(--wine-soft)); }
+  .leaf { fill: color-mix(in oklab, var(--ok) 80%, var(--teal-line)); }
+  .leaf-2 { fill: color-mix(in oklab, var(--ok) 60%, black); }
+  .tag { font-family: var(--mono); font-size: 13px; fill: var(--cream); letter-spacing: 0.04em; opacity: 0.8; }
+
+  @keyframes SafetyLanDeny-pulse {
+    0%, 100% { opacity: 0.55; transform: scale(0.92); }
+    50% { opacity: 1; transform: scale(1.04); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .glow { animation: none; }
+  }
+</style>
