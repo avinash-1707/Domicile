@@ -57,7 +57,7 @@ Use your own connection for your own agents. domicile is not meant for large-sca
 
 ## Requirements
 
-- A VPS running Linux or macOS, where your agent runs. Exits reach it on UDP port 443 by default, so open that port in its firewall or security group.
+- A VPS running Linux or macOS, where your agent runs. Exits reach it over UDP, so open the tunnel port (4433 in the quick start, 443 under the service) in both the VPS's firewall and your provider's security group.
 - A device at home running Linux or macOS that stays on, such as a Raspberry Pi or an old laptop. It dials out, so you open no ports at home.
 - Both machines on amd64 or arm64.
 
@@ -91,11 +91,13 @@ domicile follows semantic versioning. Before 1.0, a minor release may change fla
 Create the server state, pair a device, add a rule and start the server:
 
 ```sh
-domicile init -public-addr vps.example.com:443   # prints your proxy URL and password, once
+domicile init -public-addr vps.example.com:4433  # prints your proxy URL and password, once
 domicile add home                                # prints a one-time join code
 domicile rule add reddit.com -via home
-domicile server
+domicile server -listen :4433
 ```
+
+The quick start uses UDP 4433 because an unprivileged user cannot bind port 443 on Linux. Open UDP 4433 on the VPS. The [service](#run-as-a-service) listens on 443 instead.
 
 ### 2. Pair the home device
 
@@ -136,6 +138,20 @@ domicile service install agent           # on the home device (sudo on Linux)
 On Linux this writes a hardened systemd unit that runs domicile as your user, never as root. Only the server gets an extra permission, the one it needs to bind port 443. On macOS it writes a launchd agent in `~/Library/LaunchAgents`.
 
 `-print` shows the unit and the commands without changing anything, and `domicile service uninstall server|agent` removes it. If the server revokes a device, the agent stops instead of retrying in a loop.
+
+## Troubleshooting
+
+**`domicile server` fails with `permission denied`.** You are binding UDP 443 as a normal user. Use `-listen :4433` as in the quick start, or install the service, which has the permission it needs.
+
+**Pairing fails or the home device never connects.**
+- UDP is the usual cause. Open the tunnel port in the VPS firewall (`ufw allow 4433/udp`) and in your provider's security group. Most providers block inbound UDP by default.
+- The host and port in `-public-addr` must be reachable from the home network. Check `domicile status` on the VPS while the agent runs.
+- A join code works once and expires. If `agent join` exits with code 4, run `domicile add <name>` again for a fresh code.
+- Some networks block outbound UDP. Try the agent from another connection to confirm.
+
+**`verify` or a request says the exit is offline.** Matched traffic is refused while the exit is down, by design. Check that the agent is running on the home device (`domicile service install agent` keeps it up across reboots) and that `domicile status` lists it as connected.
+
+**QUIC is slow or drops on Linux.** The kernel's UDP buffers are too small. The installer offers to raise them; see quic-go's [UDP buffer size note](https://github.com/quic-go/quic-go/wiki/UDP-Buffer-Sizes).
 
 ## Connect your agent's tools
 
@@ -225,6 +241,24 @@ NFT
 ```
 
 Allow the VPS address before the `reject` lines if it falls in one of those ranges. Test it by running `curl` as that user against your router's addresses before you rely on it. The rules above do not survive a reboot unless you add them to `/etc/nftables.conf`.
+
+## Revoke and uninstall
+
+Revoke one device with `domicile remove <exit>` on the VPS. Remove one tool's proxy credential with `domicile connect <tool> -undo`.
+
+To remove domicile from a machine:
+
+```sh
+domicile service uninstall server     # or: agent
+sudo rm /usr/local/bin/domicile       # or wherever DOMICILE_BIN_DIR put it
+rm -r ~/.local/state/domicile         # state, certificate and credentials
+```
+
+Run `domicile connect <tool> -undo` for each connected tool first, so their config files are restored.
+
+## Reporting problems
+
+Bugs and questions go to [GitHub Issues](https://github.com/avinash-1707/domicile/issues). For security problems, use [private vulnerability reporting](https://github.com/avinash-1707/domicile/security/advisories/new) instead. See [SECURITY.md](SECURITY.md).
 
 ## Reference
 
