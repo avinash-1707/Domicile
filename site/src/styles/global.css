@@ -606,11 +606,11 @@ p code, li code, dd code { background: rgb(12 66 67 / 0.08); padding: 1px var(--
 .final-note { font-size: 14px; line-height: 20px; color: var(--teal-soft); }
 .final-note code { overflow-wrap: anywhere; }
 
-/* footer: the page ends at home. A shader current runs toward the lit house in the corner, and a tunnel
-   line runs the width of the page into a second, larger house above the base line. */
-.footer { position: relative; isolation: isolate; background-color: var(--teal-deep); color: var(--cream); padding-top: var(--sp-10); padding-bottom: var(--sp-6); overflow: hidden;
-  background-image: radial-gradient(520px 260px at 92% 100%, rgb(240 182 90 / 0.12), transparent 70%), radial-gradient(70% 60% at 10% 0%, rgb(12 66 67 / 0.9), transparent 70%); }
-.footer > .wrap { position: relative; z-index: 1; }
+/* footer: the page ends at home. The text sits in the dark top half; an illustration of the house with its one lit
+   window rises from the bottom edge, its light shaft running up behind the text. */
+.footer { position: relative; isolation: isolate; background-color: var(--teal-deep); color: var(--cream); padding-top: var(--sp-10); overflow: hidden; }
+/* a soft dark halo keeps footer text readable where it crosses the light shaft */
+.footer > .wrap { position: relative; z-index: 1; text-shadow: 0 1px 12px rgb(8 48 47 / 0.85), 0 0 2px rgb(8 48 47 / 0.6); }
 @media (min-width: 900px) { .footer { padding-top: 120px; } }
 .footer-grid { display: grid; gap: var(--sp-8) var(--sp-6); grid-template-columns: 1fr 1fr; }
 .footer-brand { grid-column: 1 / -1; display: grid; justify-items: start; align-content: start; }
@@ -647,24 +647,17 @@ p code, li code, dd code { background: rgb(12 66 67 / 0.08); padding: 1px var(--
 .footer-col a { display: inline-block; padding-block: var(--sp-2); font-size: 16px; line-height: 24px; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 5px; text-decoration-thickness: 1px; border-radius: 4px; transition: text-decoration-color 150ms ease; }
 @media (hover: hover) { .footer-col a:hover { text-decoration-color: var(--amber); } }
 
-/* the tunnel, stretched across the page into the house. Line centre and weight match the house drawing: y 27.5 and stroke 3 of 32 */
-.footer-route { --m: 48px; display: flex; align-items: flex-start; margin-top: var(--sp-10); }
-@media (min-width: 900px) { .footer-route { --m: 64px; margin-top: 120px; } }
-.fr-line { flex: 1; height: calc(var(--m) * 3 / 32); margin-top: calc(var(--m) * 26 / 32); margin-right: calc(var(--m) * -6 / 32); border-radius: 99px; transform-origin: left center;
-  background: linear-gradient(to right, rgb(240 182 90 / 0), rgb(240 182 90 / 0.35) 30%, var(--amber)); }
-.fr-home { width: var(--m); height: var(--m); flex: none; position: relative; fill: var(--cream); stroke: var(--cream); stroke-width: 1.5; stroke-linejoin: round; overflow: visible; }
-.fr-home .wm-door { fill: var(--amber); stroke: none; }
-.fr-home .wm-tube { fill: none; stroke: var(--amber); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-/* plays once: the line draws toward the house, then the light comes on */
-.will-play .fr-line { scale: 0 1; transition: scale 1200ms cubic-bezier(0.65, 0, 0.35, 1); }
-.will-play .fr-home { opacity: 0; translate: 0 8px; transition: opacity 500ms var(--ease-out) 700ms, translate 500ms var(--ease-out) 700ms; }
-.will-play .fr-home .wm-door { fill: var(--teal-deep); transition: fill 400ms ease 1200ms; }
-.will-play.played .fr-line { scale: 1 1; }
-.will-play.played .fr-home { opacity: 1; translate: 0 0; }
-.will-play.played .fr-home .wm-door { fill: var(--amber); }
-
-.footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-3) var(--sp-5); padding-top: var(--sp-5); border-top: 1px solid rgb(159 192 187 / 0.16); font-size: 14px; line-height: 20px; color: var(--teal-soft); }
+.footer-base { margin-top: var(--sp-10); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-3) var(--sp-5); padding-top: var(--sp-5); border-top: 1px solid rgb(159 192 187 / 0.16); font-size: 14px; line-height: 20px; color: var(--teal-soft); }
 .footer-base a { color: var(--cream); text-underline-offset: 4px; text-decoration-color: rgb(240 182 90 / 0.6); border-radius: 4px; }
+/* the art fills the whole footer from its top edge, so the light shaft visibly starts at the top and falls onto the
+   house below the text. The footer is at least as tall as the image's 16:9, so cover never crops the beam's source. */
+.footer-art { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.footer-art picture { display: block; height: 100%; }
+/* a teal scrim over the upper half dims the shaft where the text sits; it clears before the roof so the house stays bright */
+.footer-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(8 48 47 / 0.62), rgb(8 48 47 / 0.5) 40%, rgb(8 48 47 / 0) 58%); }
+@media (max-width: 720px) { .footer-art::after { content: none; } }
+.footer-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+@media (min-width: 721px) { .footer { min-height: max(1120px, 56.3vw); } }
 
 /* 404 */
 .nf { min-height: 100vh; display: grid; place-items: center; }
@@ -734,6 +727,14 @@ main:focus { outline: none; }
   .footer { padding-top: var(--sp-9); }
   .footer-mark { font-size: 36px; line-height: 40px; }
   .footer-text { font-size: 17px; line-height: 26px; }
-  .footer-route { margin-top: var(--sp-9); }
   .console { padding: var(--sp-4); gap: var(--sp-4); }
+}
+
+/* phones: the portrait art goes above the footer text instead of behind it, beam at the top, house fading into the text */
+@media (max-width: 720px) {
+  .footer { display: flex; flex-direction: column; padding-top: 0; }
+  /* the box keeps the art's ratio, so a missing image leaves its space instead of pulling the text up */
+  .footer-art { position: relative; inset: auto; order: -1; margin-bottom: -6vw; aspect-ratio: 780 / 975; }
+  .footer-art picture { height: auto; }
+  .footer-art img { height: auto; mask-image: linear-gradient(to bottom, black 70%, transparent); -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent); }
 }

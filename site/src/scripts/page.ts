@@ -80,9 +80,9 @@ function initReveals(ready: Promise<void>): void {
   void ready.then(() => $$("[data-reveal]").forEach((el) => io.observe(el)));
 }
 
-/* ---------- play-once figures: the footer route and terminal typing ---------- */
+/* ---------- play-once figures: terminal typing ---------- */
 function initPlayOnce(ready: Promise<void>): void {
-  const figs = $$("[data-draw], [data-type]");
+  const figs = $$("[data-type]");
   figs.forEach((fig) => {
     $$(".tl", fig).forEach((line, i) => line.style.setProperty("--i", String(i)));
   });
