@@ -160,12 +160,12 @@ Most agent browser tools already accept a proxy. `domicile connect` writes the s
 
 | Tool | Command | What it does |
 |---|---|---|
-| Playwright MCP | `domicile connect playwright-mcp` | Writes a Playwright config with the proxy into the state directory and prints the `claude mcp add` command; `-file .mcp.json` edits an MCP client file instead |
+| Playwright MCP | `domicile connect playwright-mcp` | Writes a Playwright config with the proxy into the state directory and prints the `claude mcp add` command; `-file .mcp.json` instead updates the existing `@playwright/mcp` entry in an MCP client file |
 | agent-browser | `domicile connect agent-browser` | Sets the proxy in `~/.agent-browser/config.json` |
 | curl, Python, Go, most CLIs | `domicile connect shell` | Writes `ALL_PROXY` / `HTTPS_PROXY` / `NO_PROXY` exports, in both cases, to `shell.env` in the state directory, a private file you source |
 | Anything else | `domicile run -- <command>` | Runs the command with the proxy in its environment, including Node's built-in `fetch` (Node 22.21+ or 24+) |
 
-Running `connect` again reuses the tool's password, so other configs holding it keep working; add `-rotate` to issue a new one. `domicile connect <tool> -undo` revokes the tool's credential, restores any tool config file it edited (such as `.mcp.json` or `~/.agent-browser/config.json`) byte for byte with its original permissions, and deletes the files domicile itself wrote in the state directory (`shell.env`, `playwright-mcp.json`), since they hold the password.
+Running `connect` again reuses the tool's password, so other configs holding it keep working; add `-rotate` to issue a new one. `domicile connect <tool> -undo` revokes the tool's credential, restores any tool config file it edited (such as `.mcp.json` or `~/.agent-browser/config.json`) byte for byte with its original permissions, and deletes the files domicile itself wrote in the state directory (`shell.env`, `playwright-mcp.json`), since they hold the password. Those two paths are reserved for domicile: do not keep your own files there.
 
 ### MCP server
 
@@ -279,7 +279,7 @@ Bugs and questions go to [GitHub Issues](https://github.com/avinash-1707/domicil
 | `domicile verify [-exit name] [-json]` | VPS | Health-check each exit: what sites see through it |
 | `domicile connect <tool> [-undo]` | VPS | Point a tool at the proxy |
 | `domicile run -- <command>` | VPS | Run a command with the proxy in its environment |
-| `domicile mcp` | VPS | Read-only MCP tools for agents, over stdio |
+| `domicile mcp` | VPS | MCP tools for agents, over stdio: inspect exits and record blocked hosts; they cannot change routing |
 | `domicile agent join <code>` | Home | Pair with the server, then run |
 | `domicile agent [-allow ip,...]` | Home | Run the exit after pairing |
 | `domicile service install\|uninstall server\|agent` | Both | Run under systemd (Linux) or launchd (macOS) |
