@@ -277,9 +277,9 @@ const footerColumns = [
       </section>
 
       <section class="film section band-teal" id="film" aria-labelledby="film-h">
-        <div class="film-layout">
+        <div class="wrap film-layout">
           <h2 id="film-h" data-reveal="blur">See why your agent gets blocked.</h2>
-          <div class="film-frame" data-film data-reveal="wipe-x">
+          <div class="film-frame" data-film data-reveal="fade">
             <div class="film-screen">
               <!-- page.ts plays this loop while it is on screen; click pauses it. Without the script it stays a poster. -->
               <video
@@ -308,7 +308,7 @@ const footerColumns = [
       </section>
 
       <section class="tagline" aria-label="What changes">
-        <p class="tagline-text" data-tagline>
+        <p class="wrap tagline-text" data-tagline>
           Your agent stays on the VPS. Only the sites you name see your home connection.
         </p>
       </section>
@@ -319,7 +319,7 @@ const footerColumns = [
             <h2 id="how-h" data-reveal="blur">How it works</h2>
             <p class="section-lede" data-reveal="rise">A proxy on the VPS checks each connection against your rules. Matched ones go home through the tunnel. The rest go out directly, as they do today.</p>
           </div>
-          <div class="tile tile-deep how-dial" data-reveal="wipe">
+          <div class="tile tile-deep how-dial" data-reveal="fade">
             <div class="tile-art"><HowDialsOut /></div>
             <div class="tile-text">
               <h3>Home dials out</h3>
@@ -425,14 +425,9 @@ const footerColumns = [
       <section class="proof section band-wine" id="proof" aria-labelledby="proof-h">
         <canvas class="field" data-field="proof" aria-hidden="true"></canvas>
         <div class="wrap">
-          <h2 id="proof-h" class="proof-h" data-reveal="blur">See what sites see</h2>
+          <h2 id="proof-h" data-reveal="blur">See what sites see</h2>
         </div>
-        <div class="proof-grid">
-          <figure class="term" data-type data-reveal="rise" aria-label="Sample output of domicile verify">
-            <div class="term-bar" aria-hidden="true"><span></span><span></span><span></span><p>vps ~ domicile verify</p></div>
-            <pre class="term-out"><code><span class="tl">home  <b class="pass">PASS</b></span><span class="tl">  <b class="pass">ok</b>    exit ip   203.0.113.48, not the VPS's 198.51.100.12</span><span class="tl">  <b class="pass">ok</b>    network   Hathway Cable (AS17488), looks residential</span><span class="tl">                  (best-effort hint from ip-api.com)</span><span class="tl">  <b class="pass">ok</b>    dns       resolved on the exit side by 203.0.113.53,</span><span class="tl">                  not the VPS's resolver in Frankfurt</span><span class="tl">  <b class="info">info</b>  timezone  exit is in Asia/Kolkata; launch browsers</span><span class="tl">                  with timezone Asia/Kolkata so it matches</span><span class="tl">  <b class="info">info</b>  tunnel    first request through the exit took 184 ms</span><span class="tl caret-line"><span class="prompt">$ </span>echo $?</span><span class="tl">0</span></code></pre>
-            <figcaption>Sample output. Addresses are from documentation ranges.</figcaption>
-          </figure>
+        <div class="wrap proof-grid">
           <div class="proof-text">
             <p data-reveal="rise"><code>domicile verify</code> sends requests straight through each exit and tells you what sites see: the public IP compared with the VPS's own, whether the network is listed as residential or hosting, where DNS was resolved, the exit's timezone and how long the first request took.</p>
             <dl class="codes" data-reveal-stagger>
@@ -443,6 +438,11 @@ const footerColumns = [
             </dl>
             <p class="small" data-reveal="rise">Exit codes make it a health check for cron and CI. Add <code>-json</code> for a machine-readable report.</p>
           </div>
+          <figure class="term" data-type data-reveal="rise" aria-label="Sample output of domicile verify">
+            <div class="term-bar" aria-hidden="true"><span></span><span></span><span></span><p>vps ~ domicile verify</p></div>
+            <pre class="term-out"><code><span class="tl">home  <b class="pass">PASS</b></span><span class="tl">  <b class="pass">ok</b>    exit ip   203.0.113.48, not the VPS's 198.51.100.12</span><span class="tl">  <b class="pass">ok</b>    network   Hathway Cable (AS17488), looks residential</span><span class="tl">                  (best-effort hint from ip-api.com)</span><span class="tl">  <b class="pass">ok</b>    dns       resolved on the exit side by 203.0.113.53,</span><span class="tl">                  not the VPS's resolver in Frankfurt</span><span class="tl">  <b class="info">info</b>  timezone  exit is in Asia/Kolkata; launch browsers</span><span class="tl">                  with timezone Asia/Kolkata so it matches</span><span class="tl">  <b class="info">info</b>  tunnel    first request through the exit took 184 ms</span><span class="tl caret-line"><span class="prompt">$ </span>echo $?</span><span class="tl">0</span></code></pre>
+            <figcaption>Sample output. Addresses are from documentation ranges.</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -452,7 +452,7 @@ const footerColumns = [
             <h2 id="safety-h" data-reveal="blur">Safe by default</h2>
             <p class="section-lede" data-reveal="rise">The defaults assume an agent on the VPS might misbehave, so the risky options stay off until you turn them on.</p>
           </div>
-          <div class="tile tile-deep sf-lan" data-reveal="wipe">
+          <div class="tile tile-deep sf-lan" data-reveal="fade">
             <div class="tile-art"><SafetyLanDeny /></div>
             <div class="tile-text">
               <h3>Your home network is refused by default</h3>
