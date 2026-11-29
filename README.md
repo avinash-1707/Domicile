@@ -57,7 +57,7 @@ Use your own connection for your own agents. domicile is not meant for large-sca
 
 ## Requirements
 
-- A VPS running Linux or macOS, where your agent runs. Exits reach it over UDP, so open the tunnel port (4433 in the quick start, 443 under the service) in both the VPS's firewall and your provider's security group.
+- A VPS running Linux or macOS, where your agent runs. Exits reach it over UDP, so open the port you give `init -public-addr` (4433 in the quick start) in both the VPS's firewall and your provider's security group.
 - A device at home running Linux or macOS that stays on, such as a Raspberry Pi or an old laptop. It dials out, so you open no ports at home.
 - Both machines on amd64 or arm64.
 
@@ -94,10 +94,10 @@ Create the server state, pair a device, add a rule and start the server:
 domicile init -public-addr vps.example.com:4433  # prints your proxy URL and password, once
 domicile add home                                # prints a one-time join code
 domicile rule add reddit.com -via home
-domicile server -listen :4433
+domicile server
 ```
 
-The quick start uses UDP 4433 because an unprivileged user cannot bind port 443 on Linux. Open UDP 4433 on the VPS. The [service](#run-as-a-service) listens on 443 instead.
+The server listens on the port from `-public-addr`, here UDP 4433, because an unprivileged user cannot bind port 443 on Linux. Open UDP 4433 on the VPS.
 
 ### 2. Pair the home device
 
@@ -132,16 +132,17 @@ To keep both sides running across reboots, install them as services:
 
 ```sh
 sudo domicile service install server     # on the VPS
-domicile service install agent           # on the home device (sudo on Linux)
+sudo domicile service install agent      # on a Linux home device
+domicile service install agent           # on a macOS home device (no sudo)
 ```
 
-On Linux this writes a hardened systemd unit that runs domicile as your user, never as root. Only the server gets an extra permission, the one it needs to bind port 443. On macOS it writes a launchd agent in `~/Library/LaunchAgents`.
+On Linux this writes a hardened systemd unit that runs domicile as your user, never as root. The service listens on the same port as `-public-addr`, so a device you paired in the quick start keeps working. Only the server gets an extra permission, the one it needs to bind port 443, so you can use `init -public-addr vps.example.com:443` when you run it as a service. On macOS it writes a launchd agent in `~/Library/LaunchAgents`.
 
-`-print` shows the unit and the commands without changing anything, and `domicile service uninstall server|agent` removes it. If the server revokes a device, the agent stops instead of retrying in a loop.
+`-print` shows the unit and the commands without changing anything, and `service uninstall` removes it (see [Revoke and uninstall](#revoke-and-uninstall)). If the server revokes a device, the agent stops instead of retrying in a loop.
 
 ## Troubleshooting
 
-**`domicile server` fails with `permission denied`.** You are binding UDP 443 as a normal user. Use `-listen :4433` as in the quick start, or install the service, which has the permission it needs.
+**`domicile server` fails with `permission denied`.** The tunnel port is below 1024 (usually 443) and you are a normal user. Pick a higher port in `init -public-addr`, as the quick start does, or install the service, which has the permission it needs.
 
 **Pairing fails or the home device never connects.**
 - UDP is the usual cause. Open the tunnel port in the VPS firewall (`ufw allow 4433/udp`) and in your provider's security group. Most providers block inbound UDP by default.
@@ -149,7 +150,7 @@ On Linux this writes a hardened systemd unit that runs domicile as your user, ne
 - A join code works once and expires. If `agent join` exits with code 4, run `domicile add <name>` again for a fresh code.
 - Some networks block outbound UDP. Try the agent from another connection to confirm.
 
-**`verify` or a request says the exit is offline.** Matched traffic is refused while the exit is down, by design. Check that the agent is running on the home device (`domicile service install agent` keeps it up across reboots) and that `domicile status` lists it as connected.
+**`verify` or a request says the exit is offline.** Matched traffic is refused while the exit is down, by design. Check that the agent is running on the home device (installing it as a [service](#run-as-a-service) keeps it up across reboots) and that `domicile status` lists it as connected.
 
 **QUIC is slow or drops on Linux.** The kernel's UDP buffers are too small. The installer offers to raise them; see quic-go's [UDP buffer size note](https://github.com/quic-go/quic-go/wiki/UDP-Buffer-Sizes).
 
@@ -159,16 +160,16 @@ Most agent browser tools already accept a proxy. `domicile connect` writes the s
 
 | Tool | Command | What it does |
 |---|---|---|
-| Playwright MCP | `domicile connect playwright-mcp` | Writes a Playwright config with the proxy and prints the `claude mcp add` command; `-file .mcp.json` edits an MCP client file instead |
+| Playwright MCP | `domicile connect playwright-mcp` | Writes a Playwright config with the proxy into the state directory and prints the `claude mcp add` command; `-file .mcp.json` edits an MCP client file instead |
 | agent-browser | `domicile connect agent-browser` | Sets the proxy in `~/.agent-browser/config.json` |
-| curl, Python, Go, most CLIs | `domicile connect shell` | Writes `ALL_PROXY` / `HTTPS_PROXY` / `NO_PROXY` exports, in both cases, to a private file you source |
+| curl, Python, Go, most CLIs | `domicile connect shell` | Writes `ALL_PROXY` / `HTTPS_PROXY` / `NO_PROXY` exports, in both cases, to `shell.env` in the state directory, a private file you source |
 | Anything else | `domicile run -- <command>` | Runs the command with the proxy in its environment, including Node's built-in `fetch` (Node 22.21+ or 24+) |
 
-Running `connect` again reuses the tool's password, so other configs holding it keep working; add `-rotate` to issue a new one. `domicile connect <tool> -undo` restores the tool's file byte for byte, with its original permissions, and revokes its credential.
+Running `connect` again reuses the tool's password, so other configs holding it keep working; add `-rotate` to issue a new one. `domicile connect <tool> -undo` revokes the tool's credential, restores any tool config file it edited (such as `.mcp.json` or `~/.agent-browser/config.json`) byte for byte with its original permissions, and deletes the files domicile itself wrote in the state directory (`shell.env`, `playwright-mcp.json`), since they hold the password.
 
 ### MCP server
 
-`domicile mcp` is a stdio MCP server with four read-only tools. Through it an agent can check which exit it is on, run `verify`, list blocked hosts and report a site that blocked it. A report becomes a suggested `domicile rule add` command for you to run; the agent itself cannot change routing. To add it to Claude Code on the VPS:
+`domicile mcp` is a stdio MCP server with four tools, none of which can change routing. Through it an agent can check which exit it is on, run `verify`, list blocked hosts and report a site that blocked it. A report is recorded so later sessions see it in the blocked-host list, and it comes back as a suggested `domicile rule add` command for you to run; the agent itself cannot add rules. To add it to Claude Code on the VPS:
 
 ```sh
 claude mcp add domicile -- domicile mcp
@@ -211,7 +212,7 @@ To check a rule end to end, send a request through the proxy, for example `domic
 - The home agent refuses to connect to private, loopback, link-local and cloud-metadata addresses, so an agent on the VPS cannot reach your router or other devices on your LAN. The check runs on the resolved address, so DNS tricks do not get around it. It also covers the device's own networks (including IPv6 global addresses) and the public address the VPS sees, which on many connections is the router itself. `domicile agent -allow 192.168.1.50` opens a specific address if you want one reachable. This check is a backstop, not the boundary: see [Isolating the home device](#isolating-the-home-device).
 - The proxy listens on loopback only and every client needs a credential. Each connected tool gets its own, so you can revoke one without touching the others. `domicile server -proxy` can bind another address, but SOCKS5 and HTTP proxy passwords cross that connection unencrypted, so reach a remote proxy through SSH port forwarding or WireGuard instead. When the proxy is not on loopback, direct connections to the VPS's interface addresses and to private ranges are refused.
 - Join codes work once and expire. domicile generates every secret itself and stores only their hashes.
-- Agents get read-only tools. Only you can add rules.
+- Agents' MCP tools cannot change routing. Only you can add rules.
 - `domicile remove <exit>` revokes a device, and the server disconnects it within a second.
 
 ### Isolating the home device
@@ -248,13 +249,15 @@ Revoke one device with `domicile remove <exit>` on the VPS. Remove one tool's pr
 
 To remove domicile from a machine:
 
-```sh
-domicile service uninstall server     # or: agent
-sudo rm /usr/local/bin/domicile       # or wherever DOMICILE_BIN_DIR put it
-rm -r ~/.local/state/domicile         # state, certificate and credentials
-```
+1. Run `domicile connect <tool> -undo` for each connected tool, so their config files are restored.
+2. Stop and remove the service, and wait for it to print `Removed …`. If it fails, stop here: the service is still running.
+3. Delete the binary and the state.
 
-Run `domicile connect <tool> -undo` for each connected tool first, so their config files are restored.
+```sh
+sudo domicile service uninstall server   # or: agent (no sudo for the agent on macOS)
+sudo rm /usr/local/bin/domicile          # or wherever DOMICILE_BIN_DIR put it
+rm -r ~/.local/state/domicile            # state, certificate and credentials
+```
 
 ## Reporting problems
 
