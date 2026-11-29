@@ -84,10 +84,10 @@ const steps = [
     title: "Set up the server",
     text: "Create the state, get a one-time join code for the home device, add your first rule and start the server.",
     lines: [
-      "domicile init -public-addr vps.example.com:443",
+      "domicile init -public-addr vps.example.com:4433",
       "domicile add home",
       "domicile rule add reddit.com -via home",
-      "domicile server",
+      "domicile server -listen :4433",
     ],
   },
   {
