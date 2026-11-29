@@ -3,6 +3,16 @@ import "../styles/global.css";
 import Scene from "../components/Scene.astro";
 import Command from "../components/Command.astro";
 import Icon from "../components/Icon.astro";
+import Wordmark from "../components/Wordmark.astro";
+import HowDialsOut from "../components/illustrations/HowDialsOut.astro";
+import HowRules from "../components/illustrations/HowRules.astro";
+import HowDnsAtHome from "../components/illustrations/HowDnsAtHome.astro";
+import SafetyLanDeny from "../components/illustrations/SafetyLanDeny.astro";
+import SafetyFailClosed from "../components/illustrations/SafetyFailClosed.astro";
+import SafetyCredentials from "../components/illustrations/SafetyCredentials.astro";
+import SafetyJoinCode from "../components/illustrations/SafetyJoinCode.astro";
+import SafetyReadOnly from "../components/illustrations/SafetyReadOnly.astro";
+import SafetyNoTls from "../components/illustrations/SafetyNoTls.astro";
 
 const repo = "https://github.com/avinash-1707/domicile";
 const install = "curl -fsSL https://raw.githubusercontent.com/avinash-1707/domicile/main/install.sh | sh";
@@ -173,15 +183,13 @@ const footerColumns = [
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <div class="grain" aria-hidden="true"></div>
 
     <header class="hero" id="top">
       <div class="hero-top">
       <canvas class="field" data-field="hero" aria-hidden="true"></canvas>
       <nav class="nav wrap" aria-label="Main">
         <a class="wordmark" href="#top" aria-label="domicile, back to top">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path class="wm-house" d="M3.5 14.5 16 3l12.5 11.5v9.5h-25z" /><path class="wm-door" d="M13.5 16.5h5v9h-5z" /><path class="wm-tube" d="M16 19.5V27.5H6" /></svg>
-          <span>domicile</span>
+          <Wordmark />
         </a>
         <div class="nav-links" data-indicator-group>
           <span class="ind" aria-hidden="true"></span>
@@ -242,9 +250,9 @@ const footerColumns = [
 
     <main id="main" tabindex="-1">
       <section class="problem section" aria-labelledby="problem-h">
-        <div class="wrap split">
-          <div>
-            <h2 id="problem-h" data-reveal="blur">Works on your laptop. Blocked on your VPS.</h2>
+        <div class="wrap problem-grid">
+          <h2 id="problem-h" data-reveal="blur">Works on your laptop. Blocked on your VPS.</h2>
+          <div class="problem-text">
             <p data-reveal="rise">
               An agent that runs around the clock on a VPS browses from a datacenter IP. Many sites score the IP's network before they look at the browser, so the same script that works on your laptop gets CAPTCHAs, 403s or a refused login from the server.
             </p>
@@ -269,9 +277,9 @@ const footerColumns = [
       </section>
 
       <section class="film section band-teal" id="film" aria-labelledby="film-h">
-        <div class="wrap film-layout">
+        <div class="film-layout">
           <h2 id="film-h" data-reveal="blur">See why your agent gets blocked.</h2>
-          <div class="film-frame" data-film data-reveal="scale">
+          <div class="film-frame" data-film data-reveal="wipe-x">
             <div class="film-screen">
               <!-- page.ts plays this loop while it is on screen; click pauses it. Without the script it stays a poster. -->
               <video
@@ -299,78 +307,52 @@ const footerColumns = [
         </div>
       </section>
 
-      <section class="tagline section" aria-label="What changes">
-        <p class="wrap tagline-text" data-tagline>
+      <section class="tagline" aria-label="What changes">
+        <p class="tagline-text" data-tagline>
           Your agent stays on the VPS. Only the sites you name see your home connection.
         </p>
       </section>
 
       <section class="how section" id="how" aria-labelledby="how-h">
-        <div class="wrap">
-          <h2 id="how-h" data-reveal="blur">How it works</h2>
-          <p class="section-lede" data-reveal="rise">A proxy on the VPS checks each connection against your rules. Matched ones go home through the tunnel. The rest go out directly, as they do today.</p>
-          <figure class="flow" data-draw aria-label="Diagram: your agent's browser connects to the domicile proxy on the VPS. If a rule matches, the connection goes through the tunnel to your home device and then to the site. If not, it goes directly from the VPS to the site.">
-            <svg class="flow-wide" viewBox="0 0 960 220" aria-hidden="true">
-              <defs>
-                <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" class="arr" /></marker>
-                <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" class="hatch" /></pattern>
-              </defs>
-              <g class="fl-node"><rect x="8" y="80" width="150" height="56" rx="8" /><text x="83" y="104">agent browser</text><text x="83" y="122" class="fl-sub">Playwright, curl</text></g>
-              <g class="fl-node fl-key"><rect x="214" y="72" width="176" height="72" rx="8" /><rect x="214" y="72" width="176" height="72" rx="8" fill="url(#hatch)" /><text x="302" y="100">domicile proxy</text><text x="302" y="120" class="fl-sub">127.0.0.1:1080</text></g>
-              <g class="fl-node"><path d="M482 108l40-36l40 36l-40 36Z" /><text x="522" y="112" class="fl-small">rule?</text></g>
-              <g class="fl-node fl-home"><rect x="614" y="12" width="196" height="56" rx="8" /><text x="712" y="36">home device</text><text x="712" y="54" class="fl-sub">resolves DNS, dials site</text></g>
-              <g class="fl-node"><rect x="830" y="80" width="122" height="56" rx="8" /><text x="891" y="112">the site</text></g>
-              <path class="fl-edge" d="M158 108H210" marker-end="url(#arr)" />
-              <path class="fl-edge" d="M390 108H478" marker-end="url(#arr)" />
-              <path class="fl-edge fl-tunnel" d="M522 72V40H610" marker-end="url(#arr)" />
-              <path class="fl-edge fl-tunnel" d="M810 40H891V76" marker-end="url(#arr)" />
-              <path class="fl-edge" d="M522 144V184H891V140" marker-end="url(#arr)" />
-              <text x="530" y="64" class="fl-lbl">match</text>
-              <text x="700" y="204" class="fl-lbl">no match: direct from the VPS</text>
-            </svg>
-            <svg class="flow-tall" viewBox="0 0 320 500" aria-hidden="true">
-              <defs>
-                <marker id="arr-t" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" class="arr" /></marker>
-                <pattern id="hatch-t" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" class="hatch" /></pattern>
-              </defs>
-              <g class="fl-node"><rect x="70" y="8" width="180" height="52" rx="8" /><text x="160" y="31">agent browser</text><text x="160" y="49" class="fl-sub">Playwright, curl</text></g>
-              <g class="fl-node fl-key"><rect x="60" y="90" width="200" height="60" rx="8" /><rect x="60" y="90" width="200" height="60" rx="8" fill="url(#hatch-t)" /><text x="160" y="116">domicile proxy</text><text x="160" y="136" class="fl-sub">127.0.0.1:1080</text></g>
-              <g class="fl-node"><path d="M122 214L160 176L198 214L160 252Z" /><text x="160" y="218" class="fl-small">rule?</text></g>
-              <g class="fl-node fl-home"><rect x="40" y="304" width="220" height="56" rx="8" /><text x="150" y="328">home device</text><text x="150" y="346" class="fl-sub">resolves DNS, dials site</text></g>
-              <g class="fl-node"><rect x="70" y="424" width="170" height="52" rx="8" /><text x="155" y="455">the site</text></g>
-              <path class="fl-edge" d="M160 60V86" marker-end="url(#arr-t)" />
-              <path class="fl-edge" d="M160 150V172" marker-end="url(#arr-t)" />
-              <path class="fl-edge fl-tunnel" d="M160 252V300" marker-end="url(#arr-t)" />
-              <path class="fl-edge fl-tunnel" d="M155 360V420" marker-end="url(#arr-t)" />
-              <path class="fl-edge" d="M198 214H296V450H244" marker-end="url(#arr-t)" />
-              <text x="168" y="282" class="fl-lbl">match</text>
-              <text x="206" y="206" class="fl-lbl">no match</text>
-            </svg>
-          </figure>
-          <ul class="points" data-reveal-stagger>
-            <li data-reveal="dock">
+        <div class="wrap bento how-bento">
+          <div class="bento-head how-head">
+            <h2 id="how-h" data-reveal="blur">How it works</h2>
+            <p class="section-lede" data-reveal="rise">A proxy on the VPS checks each connection against your rules. Matched ones go home through the tunnel. The rest go out directly, as they do today.</p>
+          </div>
+          <div class="tile tile-deep how-dial" data-reveal="wipe">
+            <div class="tile-art"><HowDialsOut /></div>
+            <div class="tile-text">
               <h3>Home dials out</h3>
               <p>The device at home opens a QUIC connection to your VPS and pins the server's certificate from the join code. Nothing listens at home, so you open no ports on your router.</p>
-            </li>
-            <li data-reveal="dock">
+            </div>
+          </div>
+          <div class="tile tile-light how-rules" data-reveal="rise">
+            <div class="tile-art"><HowRules /></div>
+            <div class="tile-text">
               <h3>Rules pick the domains</h3>
               <p>A rule sends a domain and its subdomains through home. The first match wins. A domain with no rule leaves from the VPS, so LLM API calls, git and SSH are untouched.</p>
-            </li>
-            <li data-reveal="dock">
+            </div>
+          </div>
+          <div class="tile tile-stone how-dns" data-reveal="rise">
+            <div class="tile-art"><HowDnsAtHome /></div>
+            <div class="tile-text">
               <h3>DNS resolves at home too</h3>
               <p>For a routed domain, the home device looks up the name and connects to the site itself, so the lookup does not come from the datacenter either.</p>
-            </li>
-          </ul>
+            </div>
+          </div>
         </div>
       </section>
 
       <section class="setup section band-teal" id="setup" aria-labelledby="setup-h">
-        <div class="wrap">
-          <h2 id="setup-h" data-reveal="blur">Set up in two minutes</h2>
-          <p class="section-lede" data-reveal="rise">Install with the one line above on both machines, then run these four steps.</p>
-          <ol class="steps" data-steps>
+        <div class="wrap setup-grid">
+          <div class="setup-head">
+            <h2 id="setup-h" data-reveal="blur">Set up in two minutes</h2>
+            <p class="section-lede" data-reveal="rise">Install with the one line above on both machines, then run these four steps.</p>
+            <p class="setup-note" data-reveal="rise">To keep both sides running across reboots, <code>domicile service install server</code> on the VPS and <code>domicile service install agent</code> at home write a systemd unit or a launchd agent.</p>
+          </div>
+          <ol class="steps">
             {steps.map((s, i) => (
-              <li class="step" data-reveal="rise">
+              <li class:list={["step", s.where === "At home" && "step-home"]} data-reveal="rise">
                 <span class="step-n" aria-hidden="true">{i + 1}</span>
                 <div class="step-body">
                   <p class="step-where">{s.where}</p>
@@ -381,56 +363,57 @@ const footerColumns = [
               </li>
             ))}
           </ol>
-          <p class="setup-note" data-reveal="rise">To keep both sides running across reboots, <code>domicile service install server</code> on the VPS and <code>domicile service install agent</code> at home write a systemd unit or a launchd agent.</p>
         </div>
       </section>
 
       <section class="tools section" id="tools" aria-labelledby="tools-h">
         <div class="wrap">
           <h2 id="tools-h" data-reveal="blur">Works with the tools your agent already uses</h2>
-          <p class="section-lede" data-reveal="rise">Most agent browsers already accept a proxy. <code>domicile connect</code> writes the setting for you, gives each tool its own credential, and <code>-undo</code> restores the file byte for byte.</p>
-          <div class="tabs" data-tabs data-reveal="rise">
-            <div class="tablist" role="tablist" aria-label="Tools" data-indicator-group>
-              <span class="ind" aria-hidden="true"></span>
+          <div class="tools-grid">
+            <p class="section-lede" data-reveal="rise">Most agent browsers already accept a proxy. <code>domicile connect</code> writes the setting for you, gives each tool its own credential, and <code>-undo</code> restores the file byte for byte.</p>
+            <div class="tabs" data-tabs data-reveal="rise">
+              <div class="tablist" role="tablist" aria-label="Tools" data-indicator-group>
+                <span class="ind" aria-hidden="true"></span>
+                {tools.map((t, i) => (
+                  <button type="button" role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} data-ind-item>{t.name}</button>
+                ))}
+              </div>
               {tools.map((t, i) => (
-                <button type="button" role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} data-ind-item>{t.name}</button>
+                <div class="tabpanel" role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} hidden={i !== 0}>
+                  <div class="tp-main">
+                    <Command lines={[t.cmd]} label={`Connect ${t.name}`} tone="light" />
+                    <p>{t.does}</p>
+                  </div>
+                  <div class="tp-effect">
+                    <p class="tp-title">{t.effect.title}</p>
+                    <p class="tp-target">{t.effect.target}</p>
+                    <dl>
+                      {t.effect.rows.map(([k, v]) => (
+                        <div><dt>{k}</dt><dd>{v}</dd></div>
+                      ))}
+                    </dl>
+                  </div>
+                </div>
               ))}
             </div>
-            {tools.map((t, i) => (
-              <div class="tabpanel" role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} hidden={i !== 0}>
-                <div class="tp-main">
-                  <Command lines={[t.cmd]} label={`Connect ${t.name}`} tone="light" />
-                  <p>{t.does}</p>
-                </div>
-                <div class="tp-effect">
-                  <p class="tp-title">{t.effect.title}</p>
-                  <p class="tp-target">{t.effect.target}</p>
-                  <dl>
-                    {t.effect.rows.map(([k, v]) => (
-                      <div><dt>{k}</dt><dd>{v}</dd></div>
-                    ))}
-                  </dl>
-                </div>
-              </div>
-            ))}
           </div>
 
           <div class="mcp">
-            <div data-reveal="rise">
+            <div class="mcp-text" data-reveal="rise">
               <h3 class="h-feature">Your agent can ask for a rule. You add it.</h3>
               <p><code>domicile mcp</code> is a stdio MCP server with four read-only tools. Through it an agent can check which exit it is on, run verify, list blocked hosts and report a site that blocked it. A report becomes a suggested command for you to run. The agent cannot change routing.</p>
               <Command lines={["claude mcp add domicile -- domicile mcp"]} label="Add the MCP server to Claude Code" tone="light" />
             </div>
             <ol class="exchange" data-reveal-stagger aria-label="Example exchange">
-              <li class="ex ex-agent" data-reveal="dock">
+              <li class="ex ex-agent" data-reveal="rise">
                 <p class="ex-who">Agent calls <code>report_blocked</code></p>
                 <p class="ex-body">linkedin.com answered 403 on the login page, going direct from the VPS.</p>
               </li>
-              <li class="ex ex-tool" data-reveal="dock">
+              <li class="ex ex-tool" data-reveal="rise">
                 <p class="ex-who"><code>blocked_hosts</code> suggests</p>
                 <p class="ex-body mono">domicile rule add linkedin.com -via home</p>
               </li>
-              <li class="ex ex-you" data-reveal="dock">
+              <li class="ex ex-you" data-reveal="rise">
                 <p class="ex-who">You decide</p>
                 <p class="ex-body">Run the command yourself, or leave it. Nothing changes until you do.</p>
               </li>
@@ -441,9 +424,16 @@ const footerColumns = [
 
       <section class="proof section band-wine" id="proof" aria-labelledby="proof-h">
         <canvas class="field" data-field="proof" aria-hidden="true"></canvas>
-        <div class="wrap proof-grid">
-          <div>
-            <h2 id="proof-h" data-reveal="blur">See what sites see</h2>
+        <div class="wrap">
+          <h2 id="proof-h" class="proof-h" data-reveal="blur">See what sites see</h2>
+        </div>
+        <div class="proof-grid">
+          <figure class="term" data-type data-reveal="rise" aria-label="Sample output of domicile verify">
+            <div class="term-bar" aria-hidden="true"><span></span><span></span><span></span><p>vps ~ domicile verify</p></div>
+            <pre class="term-out"><code><span class="tl">home  <b class="pass">PASS</b></span><span class="tl">  <b class="pass">ok</b>    exit ip   203.0.113.48, not the VPS's 198.51.100.12</span><span class="tl">  <b class="pass">ok</b>    network   Hathway Cable (AS17488), looks residential</span><span class="tl">                  (best-effort hint from ip-api.com)</span><span class="tl">  <b class="pass">ok</b>    dns       resolved on the exit side by 203.0.113.53,</span><span class="tl">                  not the VPS's resolver in Frankfurt</span><span class="tl">  <b class="info">info</b>  timezone  exit is in Asia/Kolkata; launch browsers</span><span class="tl">                  with timezone Asia/Kolkata so it matches</span><span class="tl">  <b class="info">info</b>  tunnel    first request through the exit took 184 ms</span><span class="tl caret-line"><span class="prompt">$ </span>echo $?</span><span class="tl">0</span></code></pre>
+            <figcaption>Sample output. Addresses are from documentation ranges.</figcaption>
+          </figure>
+          <div class="proof-text">
             <p data-reveal="rise"><code>domicile verify</code> sends requests straight through each exit and tells you what sites see: the public IP compared with the VPS's own, whether the network is listed as residential or hosting, where DNS was resolved, the exit's timezone and how long the first request took.</p>
             <dl class="codes" data-reveal-stagger>
               <div data-reveal="rise"><dt>0</dt><dd>every check passed</dd></div>
@@ -453,51 +443,65 @@ const footerColumns = [
             </dl>
             <p class="small" data-reveal="rise">Exit codes make it a health check for cron and CI. Add <code>-json</code> for a machine-readable report.</p>
           </div>
-          <figure class="term" data-type aria-label="Sample output of domicile verify">
-            <div class="term-bar" aria-hidden="true"><span></span><span></span><span></span><p>vps ~ domicile verify</p></div>
-            <pre class="term-out"><code><span class="tl">home  <b class="pass">PASS</b></span><span class="tl">  <b class="pass">ok</b>    exit ip   203.0.113.48, not the VPS's 198.51.100.12</span><span class="tl">  <b class="pass">ok</b>    network   Hathway Cable (AS17488), looks residential</span><span class="tl">                  (best-effort hint from ip-api.com)</span><span class="tl">  <b class="pass">ok</b>    dns       resolved on the exit side by 203.0.113.53,</span><span class="tl">                  not the VPS's resolver in Frankfurt</span><span class="tl">  <b class="info">info</b>  timezone  exit is in Asia/Kolkata; launch browsers</span><span class="tl">                  with timezone Asia/Kolkata so it matches</span><span class="tl">  <b class="info">info</b>  tunnel    first request through the exit took 184 ms</span><span class="tl caret-line"><span class="prompt">$ </span>echo $?</span><span class="tl">0</span></code></pre>
-            <figcaption>Sample output. Addresses are from documentation ranges.</figcaption>
-          </figure>
         </div>
       </section>
 
       <section class="safety section" id="safety" aria-labelledby="safety-h">
-        <div class="wrap">
-          <div class="safety-head">
-            <div>
-              <h2 id="safety-h" data-reveal="blur">Safe by default</h2>
-              <p class="section-lede" data-reveal="rise">The defaults assume an agent on the VPS might misbehave, so the risky options stay off until you turn them on.</p>
-            </div>
-            <figure class="lan" data-draw aria-label="Diagram: the home device can reach the internet, but not the router, laptop or other devices on your home network.">
-              <svg viewBox="0 0 420 200" aria-hidden="true">
-                <path class="lan-wire" d="M60 156H384" />
-                <g class="lan-dev lan-pi"><rect x="36" y="120" width="56" height="28" rx="4" /><path d="M44 120v-5M50 120v-5M56 120v-5M62 120v-5M68 120v-5M74 120v-5M80 120v-5" /><text x="64" y="172">exit device</text></g>
-                <path class="lan-up" d="M64 118V40H150" />
-                <g class="lan-net"><rect x="150" y="20" width="96" height="40" rx="6" /><text x="198" y="45">internet</text></g>
-                <g class="lan-dev lan-blocked"><rect x="190" y="126" width="58" height="22" rx="4" /><path d="M200 126v-12M238 126v-12" /><text x="219" y="172">router</text></g>
-                <g class="lan-dev lan-blocked"><rect x="282" y="122" width="44" height="26" rx="3" /><path d="M276 150h56" /><text x="304" y="172">laptop</text></g>
-                <g class="lan-dev lan-blocked"><rect x="352" y="116" width="32" height="32" rx="3" /><path d="M358 126h20M358 134h20" /><text x="368" y="172">NAS</text></g>
-                <path class="lan-fence" d="M130 100V190M124 104h12M124 120h12M124 136h12M124 152h12M124 168h12M124 184h12" />
-                <text x="138" y="98" class="lan-lbl">deny</text>
-              </svg>
-            </figure>
+        <div class="wrap bento safety-bento">
+          <div class="bento-head safety-head">
+            <h2 id="safety-h" data-reveal="blur">Safe by default</h2>
+            <p class="section-lede" data-reveal="rise">The defaults assume an agent on the VPS might misbehave, so the risky options stay off until you turn them on.</p>
           </div>
-          <ul class="rules-list" data-reveal-stagger>
-            <li data-reveal="rise"><h3>Loopback proxy, one credential per tool</h3><p>The proxy listens on 127.0.0.1 and every client needs a credential. Each connected tool gets its own, so you can revoke one without touching the others.</p></li>
-            <li data-reveal="rise"><h3>Your home network is refused by default</h3><p>The home agent refuses private, loopback, link-local and cloud metadata addresses, checked after DNS resolution, so an agent on the VPS cannot use the exit to reach your router or other devices. Treat this as a backstop: for a hard boundary, run the device on a guest network or VLAN.</p></li>
-            <li data-reveal="rise"><h3>Fails closed</h3><p>When the home exit is offline, matched traffic is refused instead of leaving from the datacenter IP by accident. A rule can opt out with <code>-fallback-direct</code>.</p></li>
-            <li data-reveal="rise"><h3>One-time join codes</h3><p>A join code works once and expires. domicile generates every secret itself and stores only hashes. <code>domicile remove</code> disconnects a device within a second.</p></li>
-            <li data-reveal="rise"><h3>Read-only tools for agents</h3><p>The MCP server can check, verify and report. Only you can add rules.</p></li>
-            <li data-reveal="rise"><h3>No TLS interception</h3><p>domicile sees the hostnames you connect to, never the page content.</p></li>
-          </ul>
+          <div class="tile tile-deep sf-lan" data-reveal="wipe">
+            <div class="tile-art"><SafetyLanDeny /></div>
+            <div class="tile-text">
+              <h3>Your home network is refused by default</h3>
+              <p>The home agent refuses private, loopback, link-local and cloud metadata addresses, checked after DNS resolution, so an agent on the VPS cannot use the exit to reach your router or other devices. Treat this as a backstop: for a hard boundary, run the device on a guest network or VLAN.</p>
+            </div>
+          </div>
+          <div class="tile tile-stone sf-closed" data-reveal="rise">
+            <div class="tile-art"><SafetyFailClosed /></div>
+            <div class="tile-text">
+              <h3>Fails closed</h3>
+              <p>When the home exit is offline, matched traffic is refused instead of leaving from the datacenter IP by accident. A rule can opt out with <code>-fallback-direct</code>.</p>
+            </div>
+          </div>
+          <div class="tile tile-light tile-sm sf-cred" data-reveal="rise">
+            <div class="tile-art"><SafetyCredentials /></div>
+            <div class="tile-text">
+              <h3>Loopback proxy, one credential per tool</h3>
+              <p>The proxy listens on 127.0.0.1 and every client needs a credential. Each connected tool gets its own, so you can revoke one without touching the others.</p>
+            </div>
+          </div>
+          <div class="tile tile-teal tile-sm sf-ro" data-reveal="rise">
+            <div class="tile-art"><SafetyReadOnly /></div>
+            <div class="tile-text">
+              <h3>Read-only tools for agents</h3>
+              <p>The MCP server can check, verify and report. Only you can add rules.</p>
+            </div>
+          </div>
+          <div class="tile tile-light tile-sm sf-join" data-reveal="rise">
+            <div class="tile-art"><SafetyJoinCode /></div>
+            <div class="tile-text">
+              <h3>One-time join codes</h3>
+              <p>A join code works once and expires. domicile generates every secret itself and stores only hashes. <code>domicile remove</code> disconnects a device within a second.</p>
+            </div>
+          </div>
+          <div class="tile tile-stone tile-sm sf-tls" data-reveal="rise">
+            <div class="tile-art"><SafetyNoTls /></div>
+            <div class="tile-text">
+              <h3>No TLS interception</h3>
+              <p>domicile sees the hostnames you connect to, never the page content.</p>
+            </div>
+          </div>
         </div>
       </section>
 
       <section class="fit section" id="fit" aria-labelledby="fit-h">
-        <div class="wrap">
+        <div class="wrap fit-grid">
           <h2 id="fit-h" data-reveal="blur">Is it for you?</h2>
-          <div class="fit-grid" data-reveal-stagger>
-            <div class="fit-col fit-yes" data-reveal="dock">
+          <div class="fit-lists">
+            <div class="fit-col fit-yes" data-reveal="rise">
               <h3>A good fit when</h3>
               <ul>
                 <li>Your agent uses your own accounts: reading pages, logging in, scheduled checks.</li>
@@ -505,7 +509,7 @@ const footerColumns = [
                 <li>You already have a device on a residential connection that stays on. A personal home IP is often cleaner than a shared proxy pool.</li>
               </ul>
             </div>
-            <div class="fit-col fit-no" data-reveal="dock">
+            <div class="fit-col fit-no" data-reveal="rise">
               <h3>Use a paid proxy instead when</h3>
               <ul>
                 <li>You need rotating IPs or high volume. domicile will not add rotation or pooling.</li>
@@ -513,17 +517,15 @@ const footerColumns = [
                 <li>You have no residential connection to use.</li>
               </ul>
             </div>
-          </div>
-          <div class="limits" data-reveal="rise">
-            <div class="limits-head">
+            <div class="limits" data-reveal="rise">
               <h3>Limits worth knowing</h3>
               <p class="small">Use your own connection for your own agents. domicile is not meant for large scale scraping, account creation or getting around a platform's rules.</p>
+              <ul>
+                <li>A residential IP fixes IP reputation only. Browser fingerprint, TLS fingerprint, behavior and account rate limits are separate problems.</li>
+                <li>Your home IP becomes associated with your agent's activity, and results depend on your ISP and your IP's history.</li>
+                <li>Hosted cloud browsers (Browserbase and similar) and Windows are not supported.</li>
+              </ul>
             </div>
-            <ul>
-              <li>A residential IP fixes IP reputation only. Browser fingerprint, TLS fingerprint, behavior and account rate limits are separate problems.</li>
-              <li>Your home IP becomes associated with your agent's activity, and results depend on your ISP and your IP's history.</li>
-              <li>Hosted cloud browsers (Browserbase and similar) and Windows are not supported.</li>
-            </ul>
           </div>
         </div>
       </section>
@@ -545,8 +547,7 @@ const footerColumns = [
       <div class="wrap footer-grid">
         <div class="footer-brand">
           <p class="wordmark footer-mark">
-            <svg viewBox="0 0 32 32" aria-hidden="true"><path class="wm-house" d="M3.5 14.5 16 3l12.5 11.5v9.5h-25z" /><path class="wm-door" d="M13.5 16.5h5v9h-5z" /><path class="wm-tube" d="M16 19.5V27.5H6" /></svg>
-            <span>domicile</span>
+            <Wordmark />
           </p>
           <p class="footer-text">A home network exit for agents on a VPS. The domains you choose leave from your own connection, and everything else stays on the server.</p>
           <p class="footer-by">Built by Avinash. Found a bug, or a site it did not help with? Open an issue or email me.</p>

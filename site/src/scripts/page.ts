@@ -80,12 +80,10 @@ function initReveals(ready: Promise<void>): void {
   void ready.then(() => $$("[data-reveal]").forEach((el) => io.observe(el)));
 }
 
-/* ---------- play-once figures: line draw-on and terminal typing ---------- */
+/* ---------- play-once figures: the footer route and terminal typing ---------- */
 function initPlayOnce(ready: Promise<void>): void {
   const figs = $$("[data-draw], [data-type]");
   figs.forEach((fig) => {
-    // only the lines that draw on get a unit length; everything else keeps its real geometry (and its dashes)
-    $$<SVGGeometryElement>(".fl-edge, .lan-up, .lan-fence", fig).forEach((p) => p.setAttribute("pathLength", "1"));
     $$(".tl", fig).forEach((line, i) => line.style.setProperty("--i", String(i)));
   });
   if (reduced() || !("IntersectionObserver" in window)) {
