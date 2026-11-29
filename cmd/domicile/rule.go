@@ -17,7 +17,18 @@ import (
 // configFile is the rules file's name inside the state directory.
 const configFile = "domicile.json"
 
-func defaultConfigPath() string { return filepath.Join(defaultStateDir(), configFile) }
+// rulesPathFlags registers -state-dir and -config; the returned func resolves
+// the rules file once the flags are parsed. -config wins when both are given.
+func rulesPathFlags(fs *flag.FlagSet) func() string {
+	stateDir := fs.String("state-dir", defaultStateDir(), "directory for server state (from `domicile init`)")
+	configPath := fs.String("config", "", "rules file (default <state-dir>/"+configFile+")")
+	return func() string {
+		if *configPath != "" {
+			return *configPath
+		}
+		return filepath.Join(*stateDir, configFile)
+	}
+}
 
 func runRule(args []string, out io.Writer) error {
 	if len(args) == 0 {
@@ -41,21 +52,22 @@ func ruleAdd(args []string, out io.Writer) error {
 	exact := fs.Bool("exact", false, "match only this domain, not its subdomains")
 	fallback := fs.Bool("fallback-direct", false, "go direct from the VPS when the exit is down (default: refuse)")
 	note := fs.String("note", "", "why this rule exists")
-	configPath := fs.String("config", defaultConfigPath(), "rules file")
+	rulesPath := rulesPathFlags(fs)
 	domain, err := positionalAndFlags(fs, args, "rule add <domain> -via <exit>")
 	if err != nil {
 		return err
 	}
+	configPath := rulesPath()
 	if *via == "" {
 		return errors.New("-via is required: which exit should carry " + domain)
 	}
 
-	unlock, err := lockRules(*configPath)
+	unlock, err := lockRules(configPath)
 	if err != nil {
 		return err
 	}
 	defer unlock()
-	c, err := rules.Load(*configPath)
+	c, err := rules.Load(configPath)
 	if err != nil {
 		return err
 	}
@@ -75,34 +87,35 @@ func ruleAdd(args []string, out io.Writer) error {
 		pos = len(c.Rules)
 		c.Rules = append(c.Rules, r)
 	}
-	if err := c.Save(*configPath); err != nil {
+	if err := c.Save(configPath); err != nil {
 		return err
 	}
 	fmt.Fprintf(out, "%s rule: %s via %s (%s)\n", verb, describe(r), r.Via, r.OnExitDown)
 	if earlier, ok := rules.NewTable(rules.Config{Rules: c.Rules[:pos]}).Match(r.Match); ok {
 		fmt.Fprintf(out, "warning: the earlier rule %s matches first, so this rule has no effect; rules are first-match\n", describe(earlier))
 	}
-	fmt.Fprintf(out, "wrote %s\nA running server applies it within a second (it reads -config, default <state-dir>/%s).\n", absPath(*configPath), configFile)
+	fmt.Fprintf(out, "wrote %s\nA running server applies it within a second (it reads -config, default <state-dir>/%s).\n", absPath(configPath), configFile)
 	return nil
 }
 
 func ruleRemove(args []string, out io.Writer) error {
 	fs := flag.NewFlagSet("rule remove", flag.ContinueOnError)
 	exact := fs.Bool("exact", false, "remove the exact-match rule rather than the domain rule")
-	configPath := fs.String("config", defaultConfigPath(), "rules file")
+	rulesPath := rulesPathFlags(fs)
 	domain, err := positionalAndFlags(fs, args, "rule remove <domain>")
 	if err != nil {
 		return err
 	}
+	configPath := rulesPath()
 	if domain, err = rules.NormalizeDomain(domain); err != nil {
 		return err
 	}
-	unlock, err := lockRules(*configPath)
+	unlock, err := lockRules(configPath)
 	if err != nil {
 		return err
 	}
 	defer unlock()
-	c, err := rules.Load(*configPath)
+	c, err := rules.Load(configPath)
 	if err != nil {
 		return err
 	}
@@ -111,20 +124,21 @@ func ruleRemove(args []string, out io.Writer) error {
 		return fmt.Errorf("no rule for %s", describe(rules.Rule{Match: domain, Exact: *exact}))
 	}
 	c.Rules = append(c.Rules[:i], c.Rules[i+1:]...)
-	if err := c.Save(*configPath); err != nil {
+	if err := c.Save(configPath); err != nil {
 		return err
 	}
-	fmt.Fprintf(out, "removed rule: %s\nwrote %s\nA running server applies it within a second.\n", describe(rules.Rule{Match: domain, Exact: *exact}), absPath(*configPath))
+	fmt.Fprintf(out, "removed rule: %s\nwrote %s\nA running server applies it within a second.\n", describe(rules.Rule{Match: domain, Exact: *exact}), absPath(configPath))
 	return nil
 }
 
 func ruleList(args []string, out io.Writer) error {
 	fs := flag.NewFlagSet("rule list", flag.ContinueOnError)
-	configPath := fs.String("config", defaultConfigPath(), "rules file")
+	rulesPath := rulesPathFlags(fs)
 	if err := parseFlags(fs, args); err != nil {
 		return err
 	}
-	c, err := rules.Load(*configPath)
+	configPath := rulesPath()
+	c, err := rules.Load(configPath)
 	if err != nil {
 		return err
 	}

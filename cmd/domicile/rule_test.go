@@ -70,3 +70,19 @@ func TestRuleCommands(t *testing.T) {
 		}
 	}
 }
+
+func TestRuleCommandsHonourStateDir(t *testing.T) {
+	dir := t.TempDir()
+	var out bytes.Buffer
+	if err := runRule([]string{"add", "reddit.com", "-via", "home", "-state-dir", dir}, &out); err != nil {
+		t.Fatal(err)
+	}
+	c, err := rules.Load(filepath.Join(dir, configFile))
+	if err != nil || len(c.Rules) != 1 || c.Rules[0].Match != "reddit.com" {
+		t.Fatalf("rule not written under -state-dir: %+v, %v", c, err)
+	}
+	out.Reset()
+	if err := runRule([]string{"list", "-state-dir", dir}, &out); err != nil || !strings.Contains(out.String(), "reddit.com") {
+		t.Fatalf("list ignored -state-dir: %q, %v", out.String(), err)
+	}
+}
