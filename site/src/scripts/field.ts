@@ -52,22 +52,6 @@ const HERO: FieldSpec = {
     "gl_FragColor=vec4(col,1.);}",
 };
 
-/* Proof band: slow rings sweep out from behind the verify output, like a probe, in the band's own wine tones. */
-const PROOF: FieldSpec = {
-  colors: ["#7a3d49", "#421d24", "#2e1419", "#9fd8a8"],
-  body:
-    "void main(){vec2 uv=gl_FragCoord.xy/r;float asp=r.x/r.y;vec2 p=vec2(uv.x*asp,uv.y);" +
-    "vec3 col=mix(c2,c1,smoothstep(-.1,.9,uv.y*.6+uv.x*.4));" +
-    "vec2 o=vec2((asp>1.2?.74:.5)*asp,asp>1.2?.5:.22);float d=length(p-o);" +
-    "float w=fbm(p*1.4+vec2(t*.02,-t*.01))*.12;" +
-    "float ring=smoothstep(.06,0.,abs(fract((d+w)*4.2-t*.05)-.5)-.42);" +
-    "col=mix(col,c0,ring*.28*smoothstep(1.5,.15,d));" +
-    "col+=c0*.16*exp(-d*d*2.2);" +
-    "col+=c3*.025*exp(-d*d*9.);" +
-    "col+=(h(mod(gl_FragCoord.xy,256.)+fract(t))-.5)*.018;" +
-    "gl_FragColor=vec4(col,1.);}",
-};
-
 /*
  * Footer: the hero's current at the end of the page. A few lanes start spread across the left and bend down into the
  * lit house in the lower right, the way the logo's tunnel runs out of the door. Pulses travel toward home and warm to
@@ -96,7 +80,7 @@ const FOOTER: FieldSpec = {
     "gl_FragColor=vec4(col,1.);}",
 };
 
-const SPECS: Record<string, FieldSpec> = { hero: HERO, proof: PROOF, footer: FOOTER };
+const SPECS: Record<string, FieldSpec> = { hero: HERO, footer: FOOTER };
 
 function rgb(hex: string): [number, number, number] {
   const v = parseInt(hex.slice(1), 16);

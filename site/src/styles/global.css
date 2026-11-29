@@ -111,7 +111,7 @@ p code, li code, dd code { background: rgb(12 66 67 / 0.08); padding: 1px var(--
 .tog { --tw: 44px; --th: 24px; --pad: 3px; position: relative; flex: none; inline-size: var(--tw); block-size: var(--th); border: 0; border-radius: 999px; padding: 0; cursor: pointer; background: rgb(242 240 235 / 0.22); transition: background-color 250ms var(--ease-out); }
 .tog .thumb { position: absolute; inset-block-start: var(--pad); inset-inline-start: var(--pad); inline-size: calc(var(--th) - 2 * var(--pad)); block-size: calc(var(--th) - 2 * var(--pad)); border-radius: 50%; background: var(--cream); box-shadow: 0 1px 3px rgb(0 0 0 / 0.3); transform: translateX(0); transition: transform 280ms var(--ease-out), inline-size 160ms ease; }
 .tog[aria-checked="true"] { background: var(--amber); }
-.tog[aria-checked="true"] .thumb { background: var(--teal-deep); transform: translateX(calc(var(--tw) - var(--th))); }
+.tog[aria-checked="true"] .thumb { background-color: var(--teal-deep); transform: translateX(calc(var(--tw) - var(--th))); }
 .tog:active .thumb { inline-size: calc(var(--th) - 2 * var(--pad) + 6px); }
 .tog[aria-checked="true"]:active .thumb { transform: translateX(calc(var(--tw) - var(--th) - 6px)); }
 @media (prefers-reduced-motion: reduce) { .tog .thumb { transition: none; } }
@@ -136,8 +136,8 @@ p code, li code, dd code { background: rgb(12 66 67 / 0.08); padding: 1px var(--
 .copy:active { scale: 0.96; }
 /* multi-line commands keep a compact button at the top instead of a full-height slab */
 .cmd-md .copy { align-self: flex-start; }
-.cmd-dark .copy { background: var(--amber); color: var(--teal-deep); }
-.cmd-light .copy { background: var(--teal); color: var(--cream); }
+.cmd-dark .copy { background-color: var(--amber); color: var(--teal-deep); }
+.cmd-light .copy { background-color: var(--teal); color: var(--cream); }
 .cmd-dark.cmd-md .copy { background: transparent; color: var(--cream); box-shadow: inset 0 0 0 1px rgb(159 192 187 / 0.45); }
 .cmd-light.cmd-md .copy { background: transparent; color: var(--teal); box-shadow: inset 0 0 0 1px rgb(12 66 67 / 0.35); }
 @media (hover: hover) {
@@ -147,8 +147,8 @@ p code, li code, dd code { background: rgb(12 66 67 / 0.08); padding: 1px var(--
 .copy .copy-icons { transition: translate 200ms var(--ease-out); }
 .copy-label { min-width: 6ch; text-align: left; transition: opacity 150ms ease; }
 @media (hover: hover) {
-  .cmd-dark .copy:hover { background: #f5c97b; }
-  .cmd-light .copy:hover { background: #135a5b; }
+  .cmd-dark .copy:hover { background-color: #f5c97b; }
+  .cmd-light .copy:hover { background-color: #135a5b; }
   .copy:hover .copy-icons { translate: 0 -1px; }
 }
 /* copied: colour, icon and label all change, so the state reads without motion too */
@@ -225,7 +225,7 @@ p code, li code, dd code { background: rgb(12 66 67 / 0.08); padding: 1px var(--
 .field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 900ms var(--ease-out); }
 .field.on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .field { transition: none; } }
-.hero-top > :not(.field), .proof > :not(.field) { position: relative; z-index: 1; }
+.hero-top > :not(.field) { position: relative; z-index: 1; }
 
 /* ---------- cross-section ---------- */
 .stage { position: relative; margin-top: var(--sp-10); }
@@ -505,7 +505,9 @@ p code, li code, dd code { background: rgb(12 66 67 / 0.08); padding: 1px var(--
 .tp-title { font-size: 14px; line-height: 20px; color: var(--muted); }
 .tp-target { margin-top: var(--sp-1); font: 400 14px/20px var(--mono); color: var(--teal); overflow-wrap: anywhere; }
 .tp-effect dl { margin: var(--sp-4) 0 0; display: grid; }
-.tp-effect dl > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--sp-3); padding-block: var(--sp-3); border-top: 1px solid var(--line); }
+/* the facts as two columns, label over value, so this column stays about as tall as the command beside it; an odd last fact spans both */
+.tp-effect dl > div { display: grid; align-content: start; gap: var(--sp-1); padding-block: var(--sp-3); border-top: 1px solid var(--line); }
+@media (min-width: 600px) { .tp-effect dl { grid-template-columns: 1fr 1fr; column-gap: var(--sp-5); } .tp-effect dl > div:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 .tp-effect dt { font-size: 14px; line-height: 20px; font-weight: 600; }
 .tp-effect dd { margin: 0; font-size: 14px; line-height: 20px; color: var(--muted); }
 .tabpanel:not([hidden]) { animation: panelIn 250ms var(--ease-out); }
@@ -535,8 +537,6 @@ p code, li code, dd code { background: rgb(12 66 67 / 0.08); padding: 1px var(--
 
 /* proof: the explanation on the left, the terminal beside it, both inside the container */
 .band-wine { background-color: var(--wine); color: var(--cream); }
-/* the probe rings stay as the one moving texture below the hero, but quiet enough to read as tone */
-.proof .field.on { opacity: 0.35; }
 .proof-grid { display: grid; gap: var(--sp-8); margin-top: var(--sp-8); }
 .proof-grid > * { min-width: 0; }
 .proof-text > p:first-child { color: var(--wine-soft); font-size: 16px; line-height: 24px; max-width: 560px; }
@@ -677,6 +677,48 @@ p code, li code, dd code { background: rgb(12 66 67 / 0.08); padding: 1px var(--
 main { overflow-x: clip; }
 main:focus { outline: none; }
 
+/* ---------- physical surfaces ----------
+   A light, consistent bevel language: raised means you can press it, inset means a slot you read from, a bezel means a
+   device. Light comes from above, so raised things carry a highlight on top and a shade below; slots the reverse.
+   Everything else on the page stays flat. */
+.cmd-dark { box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.35), inset 0 -1px 0 rgb(242 240 235 / 0.05), 0 1px 0 rgb(242 240 235 / 0.07); }
+.cmd-light { box-shadow: inset 0 2px 3px rgb(41 40 39 / 0.12), inset 0 -1px 0 rgb(255 255 255 / 0.6), 0 1px 0 rgb(255 255 255 / 0.8); }
+.copy { background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 70%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), inset 0 -1px 0 rgb(0 0 0 / 0.14), 0 1px 2px rgb(0 0 0 / 0.28); transition: background-color 150ms ease, color 150ms ease, scale 150ms var(--ease-out), box-shadow 150ms ease, translate 150ms var(--ease-out); }
+.cmd-dark.cmd-md .copy { background-color: rgb(242 240 235 / 0.06); background-image: linear-gradient(to bottom, rgb(242 240 235 / 0.08), rgb(242 240 235 / 0)); box-shadow: inset 0 1px 0 rgb(242 240 235 / 0.14), inset 0 0 0 1px rgb(159 192 187 / 0.3), 0 1px 2px rgb(0 0 0 / 0.35); }
+.cmd-light.cmd-md .copy { background-color: var(--surface); background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0)); box-shadow: inset 0 0 0 1px rgb(12 66 67 / 0.2), 0 1px 2px rgb(41 40 39 / 0.15); }
+.copy:active, .cmd-md .copy:active { scale: 1; translate: 0 1px; box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.25); }
+/* the bevels above come later than the copy states, so the states are restated here to keep winning */
+.cmd-dark .copy[data-state="done"] { background-color: #9fd8a8; color: var(--teal-deep); }
+.cmd-light .copy[data-state="done"] { background-color: var(--ok); color: var(--cream); }
+.cmd .copy[data-state="failed"] { background-color: var(--cream); color: var(--bad); }
+.cmd .copy[data-state="done"], .cmd .copy[data-state="failed"] { background-image: none; box-shadow: none; }
+.chip { background-image: linear-gradient(to bottom, rgb(242 240 235 / 0.07), rgb(242 240 235 / 0.01)); box-shadow: inset 0 1px 0 rgb(242 240 235 / 0.1), 0 1px 2px rgb(0 0 0 / 0.3); transition: color 150ms ease, border-color 150ms ease, box-shadow 200ms ease, background-color 200ms ease; }
+.chip:active { scale: 1; }
+.chip[aria-pressed="true"] { background-color: rgb(240 182 90 / 0.08); background-image: none; box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.4); }
+.chip[aria-pressed="true"] .chip-dot { box-shadow: 0 0 8px rgb(240 182 90 / 0.8); }
+.tog { box-shadow: inset 0 2px 3px rgb(0 0 0 / 0.35), 0 1px 0 rgb(242 240 235 / 0.08); }
+.tog .thumb { background-image: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0) 65%); box-shadow: 0 1px 2px rgb(0 0 0 / 0.45), inset 0 -1px 1px rgb(0 0 0 / 0.15); }
+.console { box-shadow: inset 0 1px 0 rgb(242 240 235 / 0.06), inset 0 0 0 1px rgb(0 0 0 / 0.18), 0 16px 40px -24px rgb(0 0 0 / 0.6); }
+/* the film and the terminal are devices: a thin bezel, lit along its top edge */
+.film-frame { padding: 6px; background: linear-gradient(to bottom, #164b4a, #062221); box-shadow: inset 0 1px 0 rgb(242 240 235 / 0.12), 0 24px 48px -28px rgb(0 0 0 / 0.7); }
+.film-screen { border-radius: 18px; overflow: hidden; }
+.term { box-shadow: inset 0 1px 0 rgb(242 240 235 / 0.08), 0 0 0 1px rgb(0 0 0 / 0.3), 0 24px 48px -28px rgb(0 0 0 / 0.7); }
+.term-bar span:nth-child(1) { background: #c46a5f; }
+.term-bar span:nth-child(2) { background: #cf9f4e; }
+.term-bar span:nth-child(3) { background: #6f9e6f; }
+.term-bar span { opacity: 0.75; box-shadow: inset 0 -1px 1px rgb(0 0 0 / 0.25); }
+/* segmented control: a recessed track with the chosen tab raised out of it */
+.tablist { gap: 0; padding: 4px; width: fit-content; max-width: 100%; border-bottom: 0; border-radius: 10px; background: var(--surface-2); box-shadow: inset 0 1px 2px rgb(41 40 39 / 0.14), 0 1px 0 rgb(255 255 255 / 0.8); --ind-bg: var(--surface); --ind-radius: 7px; }
+/* the raised pill is close in tone to the track, so a teal base line carries the selected state at 3:1 */
+.tablist > .ind { box-shadow: 0 1px 2px rgb(41 40 39 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -2px 0 var(--teal), 0 0 0 1px rgb(41 40 39 / 0.12); }
+.tablist [role="tab"] { padding: 6px var(--sp-4); border-radius: 7px; font-size: 15px; }
+/* tiles are printed card stock: one hairline of light along the top edge, drawn over the art */
+.tile { position: relative; }
+.tile::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55); }
+.tile-deep::after, .tile-teal::after { box-shadow: inset 0 1px 0 rgb(242 240 235 / 0.1); }
+@media (prefers-reduced-motion: reduce) { .copy:active { translate: none; } }
+
 /* phones: the same content, set tighter */
 @media (max-width: 599px) {
   body { font-size: 16px; line-height: 24px; }
@@ -684,7 +726,7 @@ main:focus { outline: none; }
   .steps { gap: var(--sp-6); }
   .step { gap: var(--sp-2) var(--sp-3); }
   .step-body p:last-child { font-size: 15px; line-height: 22px; }
-  .tp-effect dl > div { grid-template-columns: 84px minmax(0, 1fr); padding-block: var(--sp-2); }
+  .tp-effect dl > div { padding-block: var(--sp-2); }
   .ex { padding: var(--sp-3) var(--sp-4); }
   .codes { margin-block: var(--sp-5) var(--sp-3); }
   .term-out { padding: var(--sp-4); font-size: 13px; line-height: 20px; }
