@@ -35,9 +35,18 @@ const stateReloadEvery = time.Second
 // hosts unless explicitly configured.
 const defaultProxyAddr = "127.0.0.1:1080"
 
+// defaultListen listens on the port join codes tell exits to dial, so a
+// foreground server and the service agree with the pairing.
+func defaultListen(publicAddr string) string {
+	if _, port, err := net.SplitHostPort(publicAddr); err == nil && port != "" {
+		return ":" + port
+	}
+	return ":443"
+}
+
 func runServer(ctx context.Context, args []string, log *slog.Logger) error {
 	fs := flag.NewFlagSet("server", flag.ContinueOnError)
-	listen := fs.String("listen", ":443", "UDP address exits connect to")
+	listen := fs.String("listen", "", "UDP address exits connect to (default: the port of init's -public-addr, else :443)")
 	proxyAddr := fs.String("proxy", defaultProxyAddr, "TCP address of the SOCKS5 / HTTP CONNECT proxy for agents")
 	stateDir := fs.String("state-dir", defaultStateDir(), "directory for server state and certificate (from `domicile init`)")
 	configPath := fs.String("config", "", "rules file (default <state-dir>/domicile.json)")
@@ -52,6 +61,9 @@ func runServer(ctx context.Context, args []string, log *slog.Logger) error {
 	live, err := state.OpenLive(statePath(*stateDir))
 	if err != nil {
 		return err
+	}
+	if *listen == "" {
+		*listen = defaultListen(live.State().PublicAddr)
 	}
 	explicitConfig := *configPath != ""
 	if !explicitConfig {

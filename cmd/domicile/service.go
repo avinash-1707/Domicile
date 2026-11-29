@@ -22,8 +22,8 @@ import (
 const exitRevoked = 4
 
 // systemdUnit is a hardened unit that runs domicile as the invoking user
-// (decision S-23). The server alone gets CAP_NET_BIND_SERVICE, to listen on
-// UDP 443; nothing else is granted.
+// (decision S-23). The server alone gets CAP_NET_BIND_SERVICE, so it can
+// listen on UDP 443; nothing else is granted.
 var systemdUnit = template.Must(template.New("unit").Parse(`[Unit]
 Description=domicile {{.Role}}
 Documentation=https://github.com/avinash-1707/domicile
@@ -130,6 +130,9 @@ func serviceFile(goos string, s serviceSpec, home string) (path, body string, lo
 }
 
 func runService(args []string, in io.Reader, out io.Writer) error {
+	if err := groupHelp(args, out, "usage: domicile service install|uninstall server|agent [flags]; run `domicile service install server -h` for flags"); err != nil {
+		return err
+	}
 	if len(args) < 2 || (args[0] != "install" && args[0] != "uninstall") || (args[1] != "server" && args[1] != "agent") {
 		return errors.New("usage: domicile service install|uninstall server|agent [flags]")
 	}
@@ -227,7 +230,7 @@ func uninstallService(goos, role, uid, path string, in io.Reader, out io.Writer,
 	// only systemd's answer is trusted; a denied disable must not leave a
 	// running service without its unit file.
 	if err := runShell(stop, out); err != nil && goos != "darwin" {
-		return err
+		return fmt.Errorf("%w (system services need root: run it with sudo)", err)
 	}
 	if err := os.Remove(path); err != nil {
 		return err

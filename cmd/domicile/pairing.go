@@ -182,6 +182,9 @@ func runRemove(args []string, out io.Writer) error {
 
 // runUser manages proxy users. Passwords are always generated, never chosen.
 func runUser(args []string, out io.Writer) error {
+	if err := groupHelp(args, out, "usage: domicile user add|remove|list [flags]; run `domicile user add -h` for a subcommand's flags"); err != nil {
+		return err
+	}
 	if len(args) == 0 {
 		return errors.New("usage: domicile user add|remove|list")
 	}

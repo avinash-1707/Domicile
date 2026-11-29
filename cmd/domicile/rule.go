@@ -31,6 +31,9 @@ func rulesPathFlags(fs *flag.FlagSet) func() string {
 }
 
 func runRule(args []string, out io.Writer) error {
+	if err := groupHelp(args, out, "usage: domicile rule add|remove|list [flags]; run `domicile rule add -h` for a subcommand's flags"); err != nil {
+		return err
+	}
 	if len(args) == 0 {
 		return errors.New("usage: domicile rule add|remove|list")
 	}

@@ -153,6 +153,9 @@ main() {
 		say "  sudo /usr/local/bin/domicile service install server"
 	fi
 	say "  $domicile add home      # prints the join command for your home device"
+	say ""
+	say "If this is the home device instead, run the join command that 'add' printed on the VPS:"
+	say "  $domicile agent join <code>"
 }
 
 main "$@"

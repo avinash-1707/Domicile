@@ -8,6 +8,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"io"
 	"log/slog"
 	"os"
 	"os/signal"
@@ -158,6 +159,16 @@ func run() int {
 		return 1
 	}
 	return 0
+}
+
+// groupHelp answers -h on a command group (rule, user, service, run) whose
+// flags belong to its subcommands, so `domicile <command> -h` always works.
+func groupHelp(args []string, out io.Writer, usage string) error {
+	if len(args) > 0 && (args[0] == "-h" || args[0] == "-help" || args[0] == "--help") {
+		fmt.Fprintln(out, usage)
+		return flag.ErrHelp
+	}
+	return nil
 }
 
 // parseFlags runs fs.Parse and rejects stray positional arguments.

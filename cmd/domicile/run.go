@@ -38,6 +38,9 @@ func (c exitCode) Error() string { return fmt.Sprintf("exit status %d", int(c)) 
 // runRun starts a command with domicile's proxy in its environment. Node's
 // fetch needs NODE_USE_ENV_PROXY=1 and Node 22.21+ or 24+ (decision S-21).
 func runRun(ctx context.Context, args []string, out io.Writer) error {
+	if err := groupHelp(args, out, "usage: domicile run [-state-dir dir] [-proxy addr] -- <command> [args...]"); err != nil {
+		return err
+	}
 	sep := -1
 	for i, a := range args {
 		if a == "--" {
