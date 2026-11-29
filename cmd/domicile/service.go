@@ -239,6 +239,10 @@ func uninstallService(goos, role, uid, path string, in io.Reader, out io.Writer,
 		if err := runShell("systemctl daemon-reload", out); err != nil {
 			return err
 		}
+		// A revoked agent exits 4 and systemd keeps reporting the removed
+		// unit as failed until told otherwise. Clearing that is cosmetic and
+		// fails when there is nothing to clear, so its error is not fatal.
+		_ = runShell("systemctl reset-failed domicile-"+role+".service", io.Discard)
 	}
 	fmt.Fprintf(out, "Removed %s.\n", path)
 	return nil
