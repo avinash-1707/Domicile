@@ -4,15 +4,16 @@ import Scene from "../components/Scene.astro";
 import Command from "../components/Command.astro";
 import Icon from "../components/Icon.astro";
 import Wordmark from "../components/Wordmark.astro";
-import HowDialsOut from "../components/illustrations/HowDialsOut.astro";
-import HowRules from "../components/illustrations/HowRules.astro";
-import HowDnsAtHome from "../components/illustrations/HowDnsAtHome.astro";
-import SafetyLanDeny from "../components/illustrations/SafetyLanDeny.astro";
-import SafetyFailClosed from "../components/illustrations/SafetyFailClosed.astro";
-import SafetyCredentials from "../components/illustrations/SafetyCredentials.astro";
-import SafetyJoinCode from "../components/illustrations/SafetyJoinCode.astro";
-import SafetyReadOnly from "../components/illustrations/SafetyReadOnly.astro";
-import SafetyNoTls from "../components/illustrations/SafetyNoTls.astro";
+import { Image } from "astro:assets";
+import howDialsOut from "../assets/illustrations/how-dials-out.webp";
+import howRules from "../assets/illustrations/how-rules.webp";
+import howDnsAtHome from "../assets/illustrations/how-dns-at-home.webp";
+import safetyLanDeny from "../assets/illustrations/safety-lan-deny.webp";
+import safetyFailClosed from "../assets/illustrations/safety-fail-closed.webp";
+import safetyCredentials from "../assets/illustrations/safety-credentials.webp";
+import safetyJoinCode from "../assets/illustrations/safety-join-code.webp";
+import safetyReadOnly from "../assets/illustrations/safety-read-only.webp";
+import safetyNoTls from "../assets/illustrations/safety-no-tls.webp";
 
 const repo = "https://github.com/avinash-1707/domicile";
 const install = "curl -fsSL https://raw.githubusercontent.com/avinash-1707/domicile/main/install.sh | sh";
@@ -320,21 +321,21 @@ const footerColumns = [
             <p class="section-lede" data-reveal="rise">A proxy on the VPS checks each connection against your rules. Matched ones go home through the tunnel. The rest go out directly, as they do today.</p>
           </div>
           <div class="tile tile-deep how-dial" data-reveal="fade">
-            <div class="tile-art"><HowDialsOut /></div>
+            <div class="tile-art"><Image src={howDialsOut} alt="" widths={[800, 1200, 1774]} sizes="(min-width: 1000px) 62vw, 100vw" loading="lazy" /></div>
             <div class="tile-text">
               <h3>Home dials out</h3>
               <p>The device at home opens a QUIC connection to your VPS and pins the server's certificate from the join code. Nothing listens at home, so you open no ports on your router.</p>
             </div>
           </div>
           <div class="tile tile-light how-rules" data-reveal="rise">
-            <div class="tile-art"><HowRules /></div>
+            <div class="tile-art"><Image src={howRules} alt="" widths={[600, 1000, 1448]} sizes="(min-width: 1000px) 42vw, (min-width: 721px) 50vw, 100vw" loading="lazy" /></div>
             <div class="tile-text">
               <h3>Rules pick the domains</h3>
               <p>A rule sends a domain and its subdomains through home. The first match wins. A domain with no rule leaves from the VPS, so LLM API calls, git and SSH are untouched.</p>
             </div>
           </div>
           <div class="tile tile-stone how-dns" data-reveal="rise">
-            <div class="tile-art"><HowDnsAtHome /></div>
+            <div class="tile-art"><Image src={howDnsAtHome} alt="" widths={[600, 1000, 1448]} sizes="(min-width: 1000px) 42vw, (min-width: 721px) 50vw, 100vw" loading="lazy" /></div>
             <div class="tile-text">
               <h3>DNS resolves at home too</h3>
               <p>For a routed domain, the home device looks up the name and connects to the site itself, so the lookup does not come from the datacenter either.</p>
@@ -452,42 +453,42 @@ const footerColumns = [
             <p class="section-lede" data-reveal="rise">The defaults assume an agent on the VPS might misbehave, so the risky options stay off until you turn them on.</p>
           </div>
           <div class="tile tile-deep sf-lan" data-reveal="fade">
-            <div class="tile-art"><SafetyLanDeny /></div>
+            <div class="tile-art"><Image src={safetyLanDeny} alt="" widths={[700, 1100, 1586]} sizes="(min-width: 1000px) 50vw, 100vw" loading="lazy" /></div>
             <div class="tile-text">
               <h3>Your home network is refused by default</h3>
               <p>The home agent refuses private, loopback, link-local and cloud metadata addresses, checked after DNS resolution, so an agent on the VPS cannot use the exit to reach your router or other devices. Treat this as a backstop: for a hard boundary, run the device on a guest network or VLAN.</p>
             </div>
           </div>
           <div class="tile tile-stone sf-closed" data-reveal="rise">
-            <div class="tile-art"><SafetyFailClosed /></div>
+            <div class="tile-art"><Image src={safetyFailClosed} alt="" widths={[500, 900, 1402]} sizes="(min-width: 1000px) 35vw, 100vw" loading="lazy" /></div>
             <div class="tile-text">
               <h3>Fails closed</h3>
               <p>When the home exit is offline, matched traffic is refused instead of leaving from the datacenter IP by accident. A rule can opt out with <code>-fallback-direct</code>.</p>
             </div>
           </div>
           <div class="tile tile-light tile-sm sf-cred" data-reveal="rise">
-            <div class="tile-art"><SafetyCredentials /></div>
+            <div class="tile-art"><Image src={safetyCredentials} alt="" widths={[300, 600, 900]} sizes="(min-width: 1000px) 21vw, (min-width: 721px) 50vw, 280px" loading="lazy" /></div>
             <div class="tile-text">
               <h3>Loopback proxy, one credential per tool</h3>
               <p>The proxy listens on 127.0.0.1 and every client needs a credential. Each connected tool gets its own, so you can revoke one without touching the others.</p>
             </div>
           </div>
           <div class="tile tile-teal tile-sm sf-ro" data-reveal="rise">
-            <div class="tile-art"><SafetyReadOnly /></div>
+            <div class="tile-art"><Image src={safetyReadOnly} alt="" widths={[300, 600, 900]} sizes="(min-width: 1000px) 21vw, (min-width: 721px) 50vw, 280px" loading="lazy" /></div>
             <div class="tile-text">
               <h3>Read-only tools for agents</h3>
               <p>The MCP server can check, verify and report. Only you can add rules.</p>
             </div>
           </div>
           <div class="tile tile-light tile-sm sf-join" data-reveal="rise">
-            <div class="tile-art"><SafetyJoinCode /></div>
+            <div class="tile-art"><Image src={safetyJoinCode} alt="" widths={[300, 600, 900]} sizes="(min-width: 1000px) 21vw, (min-width: 721px) 50vw, 280px" loading="lazy" /></div>
             <div class="tile-text">
               <h3>One-time join codes</h3>
               <p>A join code works once and expires. domicile generates every secret itself and stores only hashes. <code>domicile remove</code> disconnects a device within a second.</p>
             </div>
           </div>
           <div class="tile tile-stone tile-sm sf-tls" data-reveal="rise">
-            <div class="tile-art"><SafetyNoTls /></div>
+            <div class="tile-art"><Image src={safetyNoTls} alt="" widths={[300, 600, 900]} sizes="(min-width: 1000px) 21vw, (min-width: 721px) 50vw, 280px" loading="lazy" /></div>
             <div class="tile-text">
               <h3>No TLS interception</h3>
               <p>domicile sees the hostnames you connect to, never the page content.</p>
