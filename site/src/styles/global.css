@@ -611,6 +611,24 @@ p code, li code, dd code { background: rgb(12 66 67 / 0.08); padding: 1px var(--
   .limits { grid-column: 1 / -1; }
 }
 
+/* faq: native details so every answer is in the HTML and opens without script */
+.faq { background: var(--cream); padding-top: 0; }
+.faq-grid { display: grid; gap: var(--sp-8); }
+.faq-list { border-top: 1px solid var(--line); }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item summary { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-4); padding-block: var(--sp-5); cursor: pointer; list-style: none; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; flex: none; font-family: var(--mono); font-size: 20px; line-height: 24px; color: var(--muted); transition: transform 200ms var(--ease-out); }
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-item summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; border-radius: 4px; }
+.section .faq-item h3 { margin: 0; font-size: 18px; line-height: 26px; }
+.faq-item p { margin: 0 0 var(--sp-5); max-width: 680px; font-size: 16px; line-height: 24px; color: var(--muted); }
+@media (min-width: 1000px) {
+  .faq-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--sp-5); }
+  .faq-grid h2 { grid-column: 1 / 5; }
+  .faq-list { grid-column: 5 / 13; }
+}
+
 /* final: the page's last ask before it ends at home */
 .final-inner { display: grid; gap: var(--sp-6); }
 .final-inner > * { min-width: 0; }

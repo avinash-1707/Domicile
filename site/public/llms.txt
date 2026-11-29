@@ -1,0 +1,20 @@
+# domicile
+
+> domicile gives AI agents running on a VPS a home-network exit. A small agent on a device at home (a Raspberry Pi or an old laptop) dials out to the VPS over QUIC, and a local SOCKS5 / HTTP CONNECT proxy on the VPS sends only the domains you choose through it. Everything else, including LLM API calls, git and SSH, leaves from the VPS as before. Free and open source under Apache-2.0, a single Go binary for Linux and macOS on amd64 and arm64.
+
+Use it when an agent works from a laptop but gets CAPTCHAs, 403s or refused logins from a datacenter IP, and you have your own residential connection. It is not a residential proxy service: one stable IP (yours), no rotation or pooling. Ruled traffic fails closed when the home device is offline, and the home agent refuses LAN, loopback and cloud-metadata addresses.
+
+## Docs
+
+- [Full documentation (Markdown)](https://domicile.avnsh.me/index.md): install, quick start, services, tool setup, rules, verify, security, troubleshooting, uninstall, command reference
+- [README on GitHub](https://github.com/avinash-1707/domicile#readme): the same documentation as the source of truth
+- [Security policy](https://github.com/avinash-1707/domicile/blob/main/SECURITY.md): how to report a vulnerability privately
+
+## Install
+
+- [Installer script](https://raw.githubusercontent.com/avinash-1707/domicile/main/install.sh): `curl -fsSL https://raw.githubusercontent.com/avinash-1707/domicile/main/install.sh | sh`, run on both the VPS and the home device; it verifies the binary against the release's SHA256SUMS
+- [Releases](https://github.com/avinash-1707/domicile/releases/latest): prebuilt binaries for linux and darwin, amd64 and arm64
+
+## Optional
+
+- [Issues](https://github.com/avinash-1707/domicile/issues): bug reports and setup questions

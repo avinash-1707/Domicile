@@ -1,0 +1,5 @@
+# Search, user-requested fetches and AI assistants are all welcome to read this site.
+User-agent: *
+Allow: /
+
+Sitemap: https://domicile.avnsh.me/sitemap.xml

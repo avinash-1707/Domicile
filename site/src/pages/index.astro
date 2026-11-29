@@ -17,10 +17,60 @@ import safetyNoTls from "../assets/illustrations/safety-no-tls.webp";
 
 const repo = "https://github.com/avinash-1707/domicile";
 const install = "curl -fsSL https://raw.githubusercontent.com/avinash-1707/domicile/main/install.sh | sh";
-const title = "domicile: a home network exit for agents on a VPS";
+const title = "domicile: give your VPS agent a residential home IP";
 const description =
   "domicile sends the domains you choose through a device on your home connection, so an agent running on a VPS browses from a residential IP. Everything else leaves from the VPS. Free, Apache-2.0, Linux and macOS.";
 const canonical = new URL("/", Astro.site).href;
+const ogImage = new URL("/og.png", Astro.site).href;
+const ogAlt = "domicile: an agent on a VPS sends reddit.com through a lit house at home, while LLM APIs, git and SSH go direct. Same agent. A home IP.";
+
+// Answers mirror README.md; buyers ask these in their own words, so the questions use them.
+const faqs = [
+  {
+    q: "Why does my agent work on my laptop but get blocked on a VPS?",
+    a: "Many sites score the IP's network before they look at the browser. A VPS has a datacenter IP, so the same script that works from home gets CAPTCHAs, 403s or refused logins. Patching the browser fingerprint does not help when the decision is made at the network layer.",
+  },
+  {
+    q: "How do I give an AI agent on a VPS a residential IP?",
+    a: "Install domicile on the VPS and on a device that stays on at home, such as a Raspberry Pi or an old laptop. The home device dials out to the VPS, and a local proxy on the VPS sends only the domains you add as rules through it. Point your agent at that proxy, or run domicile connect to configure Playwright MCP, agent-browser or your shell.",
+  },
+  {
+    q: "Is domicile a residential proxy service?",
+    a: "No. It uses a connection you already have, so you get one stable IP: your own. It does not sell or pool IPs and will not add rotation. For rotating IPs, high volume or countries where you have no device, a paid proxy is still the right tool.",
+  },
+  {
+    q: "Which tools does it work with?",
+    a: "Anything that accepts a SOCKS5 or HTTP proxy. domicile connect sets up Playwright MCP, agent-browser and shell tools such as curl, Python and Go, and domicile run starts any other command with the proxy in its environment. Hosted cloud browsers such as Browserbase are not supported.",
+  },
+  {
+    q: "What happens when the home device goes offline?",
+    a: "Traffic for your ruled domains is refused, so it never leaves from the datacenter IP by accident. Everything else keeps going direct. A rule added with -fallback-direct goes direct instead.",
+  },
+  {
+    q: "Can the VPS reach other devices on my home network?",
+    a: "The home agent refuses private, loopback, link-local and cloud metadata addresses, checked after DNS resolves, and it covers the router's public address too. For a hard boundary, put the device on a guest network or VLAN, or block that user's LAN traffic with a firewall rule.",
+  },
+  {
+    q: "What does it cost, and what do I need?",
+    a: "domicile is free and open source under Apache-2.0. You need a Linux or macOS VPS with a UDP port open, and a Linux or macOS device on a residential connection, both on amd64 or arm64. You open no ports at home.",
+  },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "domicile",
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Linux, macOS",
+  description,
+  url: canonical,
+  image: ogImage,
+  downloadUrl: `${repo}/releases/latest`,
+  codeRepository: repo,
+  license: "https://www.apache.org/licenses/LICENSE-2.0",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  author: { "@type": "Person", name: "Avinash Narwariya", url: "https://avnsh.me" },
+};
 
 // Tool table mirrors README.md "Connect your agent's tools".
 const tools = [
@@ -28,7 +78,7 @@ const tools = [
     id: "playwright",
     name: "Playwright MCP",
     cmd: "domicile connect playwright-mcp",
-    does: "Writes a Playwright config with the proxy and prints the claude mcp add command. Pass -file .mcp.json to edit an MCP client file instead.",
+    does: "Writes a Playwright config with the proxy and prints the claude mcp add command. Pass -file .mcp.json to update the existing @playwright/mcp entry in an MCP client file instead.",
     effect: {
       title: "What connect changes",
       target: "A Playwright config, or .mcp.json with -file",
@@ -138,6 +188,7 @@ const footerColumns = [
       { href: "#tools", label: "Tools" },
       { href: "#proof", label: "Verify" },
       { href: "#safety", label: "Safety" },
+      { href: "#faq", label: "Questions" },
     ],
   },
   {
@@ -146,6 +197,7 @@ const footerColumns = [
       { href: repo, label: "Source code" },
       { href: `${repo}/issues`, label: "Report an issue" },
       { href: `${repo}/blob/main/LICENSE`, label: "Apache-2.0 license" },
+      { href: "/llms.txt", label: "Docs for agents (llms.txt)" },
     ],
   },
 ];
@@ -164,10 +216,22 @@ const footerColumns = [
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="https://raw.githubusercontent.com/avinash-1707/domicile/main/.github/assets/banner.webp" />
-    <meta property="og:image:alt" content="A server in a datacenter sends most traffic straight to websites, while one route runs through a tunnel to a small device in a house." />
+    <meta property="og:site_name" content="domicile" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@ayyvinash" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
+    <link rel="alternate" type="text/markdown" href="/index.md" title="domicile docs as Markdown" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <link rel="preload" href="/fonts/newsreader-latin-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline>
@@ -402,7 +466,7 @@ const footerColumns = [
           <div class="mcp">
             <div class="mcp-text" data-reveal="rise">
               <h3 class="h-feature">Your agent can ask for a rule. You add it.</h3>
-              <p><code>domicile mcp</code> is a stdio MCP server with four read-only tools. Through it an agent can check which exit it is on, run verify, list blocked hosts and report a site that blocked it. A report becomes a suggested command for you to run. The agent cannot change routing.</p>
+              <p><code>domicile mcp</code> is a stdio MCP server with four tools, none of which can change routing. Through it an agent can check which exit it is on, run verify, list blocked hosts and report a site that blocked it. A report is recorded and becomes a suggested command for you to run.</p>
               <Command lines={["claude mcp add domicile -- domicile mcp"]} label="Add the MCP server to Claude Code" tone="light" />
             </div>
             <ol class="exchange" data-reveal-stagger aria-label="Example exchange">
@@ -476,7 +540,7 @@ const footerColumns = [
           <div class="tile tile-teal tile-sm sf-ro" data-reveal="rise">
             <div class="tile-art"><Image src={safetyReadOnly} alt="" widths={[300, 600, 900]} sizes="(min-width: 1000px) 21vw, (min-width: 721px) 50vw, 280px" loading="lazy" /></div>
             <div class="tile-text">
-              <h3>Read-only tools for agents</h3>
+              <h3>Agents cannot change routing</h3>
               <p>The MCP server can check, verify and report. Only you can add rules.</p>
             </div>
           </div>
@@ -526,6 +590,20 @@ const footerColumns = [
                 <li>Hosted cloud browsers (Browserbase and similar) and Windows are not supported.</li>
               </ul>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq section" id="faq" aria-labelledby="faq-h">
+        <div class="wrap faq-grid">
+          <h2 id="faq-h" data-reveal="blur">Questions</h2>
+          <div class="faq-list" data-reveal="rise">
+            {faqs.map((f) => (
+              <details class="faq-item">
+                <summary><h3>{f.q}</h3></summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
