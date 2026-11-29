@@ -2,131 +2,136 @@
 // Home exit offline: the dark house, a capped tunnel, and matched traffic held at a shut gate beside the VPS instead of slipping out the datacenter door. Drawn for a var(--surface-2) tile.
 ---
 <svg class="ill" viewBox="0 0 480 360" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-  <!-- ground line and soil -->
-  <path class="soil" d="M0 262c80 -4 160 4 250 0s160 -6 230 -2V360H0z" />
-  <path class="soil-dots" d="M30 300h2M88 322h2M150 296h2M214 338h2M300 318h2M362 344h2M420 304h2M60 344h2M260 296h2" />
+  <defs>
+    <!-- the soil fades into the tile at the bottom, so there is no band above the text -->
+    <linearGradient id="SafetyFailClosed-soil" x1="0" y1="268" x2="0" y2="360" gradientUnits="userSpaceOnUse">
+      <stop class="SafetyFailClosed-s0" offset="0" />
+      <stop class="SafetyFailClosed-s0" offset="0.55" />
+      <stop class="SafetyFailClosed-s1" offset="1" />
+    </linearGradient>
+  </defs>
+
+  <path fill="url(#SafetyFailClosed-soil)" d="M0 272c80 -4 160 4 250 0s160 -6 230 -2V360H0z" />
 
   <!-- tunnel under the ground, cut and capped in the middle -->
-  <rect class="tube" x="96" y="292" width="124" height="18" rx="9" />
-  <rect class="tube" x="292" y="292" width="140" height="18" rx="9" />
-  <rect class="tube-core" x="100" y="298" width="116" height="6" rx="3" />
-  <rect class="tube-core" x="296" y="298" width="132" height="6" rx="3" />
-  <path class="cap" d="M218 288h14v26h-14z" />
-  <path class="cap" d="M280 288h14v26h-14z" />
-  <path class="bolt" d="M225 293v1M225 308v1M287 293v1M287 308v1" />
-  <path class="crack" d="M246 286l6 8 -5 6 8 8M262 316l-4 -6 5 -4 -3 -8" />
-  <path class="drop" d="M98 292v-30" />
-  <path class="drop" d="M430 292v-30" />
+  <path class="drop" d="M62 274v32M396 274v32" />
+  <rect class="tube" x="52" y="300" width="166" height="20" rx="10" />
+  <rect class="tube" x="262" y="300" width="146" height="20" rx="10" />
+  <rect class="tube-core" x="58" y="307" width="156" height="6" rx="3" />
+  <rect class="tube-core" x="266" y="307" width="138" height="6" rx="3" />
+  <rect class="cap" x="214" y="295" width="14" height="30" rx="2" />
+  <rect class="cap" x="252" y="295" width="14" height="30" rx="2" />
+  <path class="bolt" d="M221 301v1M221 318v1M259 301v1M259 318v1" />
+
+  <!-- contact shadows -->
+  <ellipse class="shadow" cx="68" cy="276" rx="56" ry="6" />
+  <ellipse class="shadow" cx="236" cy="276" rx="80" ry="5" />
+  <ellipse class="shadow" cx="392" cy="277" rx="80" ry="6" />
 
   <!-- VPS rack, left, 3/4 -->
-  <g transform="rotate(-1.5 80 180)">
-    <path class="rack-side" d="M116 92l18 -10v172l-18 10z" />
-    <path class="rack-top" d="M40 92l18 -10h76l-18 10z" />
-    <rect class="rack" x="40" y="92" width="76" height="172" rx="2" />
-    <g class="unit">
-      <rect x="46" y="100" width="64" height="18" rx="1.5" /><rect x="46" y="122" width="64" height="18" rx="1.5" />
-      <rect x="46" y="144" width="64" height="18" rx="1.5" /><rect x="46" y="166" width="64" height="18" rx="1.5" />
-      <rect x="46" y="188" width="64" height="18" rx="1.5" /><rect x="46" y="210" width="64" height="18" rx="1.5" />
-    </g>
-    <path class="vent" d="M52 109h26M52 131h22M52 153h28M52 175h20M52 197h26M52 219h24" />
-    <g class="led-ok"><circle cx="100" cy="109" r="1.8" /><circle cx="100" cy="153" r="1.8" /><circle cx="104" cy="197" r="1.8" /></g>
-    <circle class="led-bad" cx="104" cy="131" r="1.8" />
-    <circle class="screw" cx="44" cy="248" r="1.6" /><circle class="screw" cx="112" cy="248" r="1.6" />
+  <path class="rack-side" d="M104 56l18 -11v218l-18 11z" />
+  <path class="rack-top" d="M24 56l18 -11h80l-18 11z" />
+  <rect class="rack" x="24" y="56" width="80" height="218" rx="2" />
+  <g class="unit">
+    <rect x="31" y="66" width="66" height="22" rx="1.5" /><rect x="31" y="94" width="66" height="22" rx="1.5" />
+    <rect x="31" y="122" width="66" height="22" rx="1.5" /><rect x="31" y="150" width="66" height="22" rx="1.5" />
+    <rect x="31" y="178" width="66" height="22" rx="1.5" /><rect x="31" y="206" width="66" height="22" rx="1.5" />
+    <rect x="31" y="234" width="66" height="22" rx="1.5" />
   </g>
+  <path class="vent" d="M38 77h28M38 105h22M38 133h30M38 161h20M38 189h26M38 217h24M38 245h28" />
+  <g class="led-ok"><circle cx="86" cy="77" r="2" /><circle cx="86" cy="133" r="2" /><circle cx="86" cy="189" r="2" /><circle cx="86" cy="245" r="2" /></g>
+  <circle class="led-bad" cx="86" cy="105" r="2.2" />
 
-  <!-- the datacenter side door: shut, with a sign -->
-  <path class="door-frame" d="M146 168h44v94h-44z" />
-  <path class="door" d="M150 172h36v90h-36z" />
-  <path class="door-shade" d="M150 172h8v90h-8z" />
-  <circle class="knob" cx="180" cy="220" r="2.4" />
-  <rect class="sign" x="139" y="148" width="66" height="15" rx="2" transform="rotate(-3 172 155)" />
-  <text class="tag" x="145" y="159" transform="rotate(-3 172 155)">datacenter</text>
-  <!-- no traffic through it: a bar across -->
-  <rect class="bar" x="142" y="214" width="52" height="6" rx="2" transform="rotate(4 168 217)" />
+  <!-- the datacenter side door: shut and barred, with its sign -->
+  <path class="door-side" d="M174 132l8 -5v147l-8 0z" />
+  <rect class="door-frame" x="130" y="132" width="44" height="142" />
+  <rect class="door" x="135" y="138" width="34" height="136" />
+  <rect class="door-shade" x="135" y="138" width="7" height="136" />
+  <circle class="knob" cx="163" cy="206" r="2.6" />
+  <g transform="rotate(-3 152 112)">
+    <rect class="sign-depth" x="117" y="102" width="78" height="18" rx="2" />
+    <rect class="sign" x="114" y="105" width="78" height="18" rx="2" />
+    <text class="tag" x="120" y="117.5">datacenter</text>
+  </g>
+  <rect class="bar" x="125" y="196" width="54" height="7" rx="2" transform="rotate(5 152 199)" />
 
   <!-- the gate: posts, boom down -->
-  <rect class="post" x="214" y="178" width="10" height="84" rx="2" />
-  <rect class="post-shade" x="220" y="178" width="4" height="84" />
-  <rect class="post" x="320" y="214" width="8" height="48" rx="2" />
-  <g transform="rotate(2 218 222)">
-    <rect class="boom" x="214" y="214" width="112" height="12" rx="3" />
-    <path class="stripe" d="M232 214l-8 12M252 214l-8 12M272 214l-8 12M292 214l-8 12M312 214l-8 12" />
+  <rect class="post" x="196" y="166" width="12" height="108" rx="2" />
+  <rect class="post-shade" x="204" y="166" width="4" height="108" />
+  <rect class="post" x="300" y="216" width="9" height="58" rx="2" />
+  <g transform="rotate(2 202 214)">
+    <rect class="boom" x="196" y="208" width="112" height="13" rx="3" />
+    <path class="stripe" d="M216 208l-8 13M238 208l-8 13M260 208l-8 13M282 208l-8 13M304 208l-8 13" />
   </g>
-  <circle class="lamp" cx="219" cy="174" r="5" />
+  <circle class="lamp" cx="202" cy="160" r="6" />
 
   <!-- queued packets, held at the gate -->
-  <g class="queue">
-    <g class="lead">
-      <rect class="pk" x="230" y="236" width="30" height="22" rx="3" transform="rotate(-4 245 247)" />
-      <path class="pk-flap" d="M231 238l14 10 14 -12" transform="rotate(-4 245 247)" />
-    </g>
-    <rect class="pk pk-b" x="264" y="238" width="28" height="22" rx="3" transform="rotate(5 278 249)" />
-    <path class="pk-flap" d="M265 240l13 10 13 -10" transform="rotate(5 278 249)" />
-    <rect class="pk pk-c" x="296" y="240" width="26" height="20" rx="3" transform="rotate(-2 309 250)" />
+  <g class="lead">
+    <rect class="pk-depth" x="215" y="235" width="34" height="26" rx="3" transform="rotate(-4 230 248)" />
+    <rect class="pk" x="212" y="238" width="34" height="26" rx="3" transform="rotate(-4 230 248)" />
+    <path class="pk-flap" d="M213 241l16 11 16 -13" transform="rotate(-4 230 248)" />
   </g>
+  <rect class="pk-depth" x="253" y="238" width="30" height="26" rx="3" transform="rotate(5 267 251)" />
+  <rect class="pk pk-b" x="250" y="241" width="30" height="26" rx="3" transform="rotate(5 267 251)" />
+  <path class="pk-flap" d="M251 244l14 11 14 -11" transform="rotate(5 267 251)" />
 
-  <!-- the house, far right, lights out -->
-  <g transform="rotate(1 412 220)">
-    <path class="h-side" d="M452 200l14 -8v66l-14 8z" />
-    <rect class="h-front" x="372" y="200" width="80" height="64" />
-    <path class="h-roof" d="M364 204l48 -42 50 42z" />
-    <path class="h-roof-side" d="M412 162l14 -8 50 40 -14 8z" />
-    <rect class="h-win" x="384" y="214" width="24" height="20" rx="1.5" />
-    <path class="h-bar" d="M396 214v20M384 224h24" />
-    <rect class="h-door" x="420" y="226" width="18" height="38" rx="1" />
-    <rect class="chimney" x="434" y="166" width="10" height="20" />
-  </g>
-  <path class="zz" d="M448 150h7l-7 8h7M460 138h5l-5 6h5" />
-
-  <!-- a weed by the gate -->
-  <path class="weed" d="M340 262c-2 -10 -6 -14 -10 -16M340 262c2 -8 6 -14 12 -16M340 262v-14" />
+  <!-- the house, right, lights out -->
+  <path class="h-side" d="M440 176l20 -12v98l-20 12z" />
+  <rect class="h-front" x="344" y="176" width="96" height="98" />
+  <rect class="chimney" x="428" y="124" width="12" height="46" />
+  <path class="h-roof" d="M334 182l58 -54 58 54z" />
+  <path class="h-roof-side" d="M392 128l20 -12 58 50 -20 12z" />
+  <rect class="h-win" x="358" y="196" width="32" height="28" rx="2" />
+  <path class="h-bar" d="M374 196v28M358 210h32" />
+  <rect class="h-door" x="404" y="222" width="22" height="52" rx="1.5" />
+  <path class="zz" d="M452 106h8l-8 9h8" />
 </svg>
 
 <style>
   .ill { display: block; width: 100%; height: auto; }
-  .soil { fill: color-mix(in oklab, var(--wine-soft) 35%, var(--surface-2)); }
-  .soil-dots { stroke: var(--wine); stroke-width: 2; stroke-linecap: round; opacity: 0.35; }
+  .SafetyFailClosed-s0 { stop-color: color-mix(in oklab, var(--wine-soft) 35%, var(--surface-2)); }
+  .SafetyFailClosed-s1 { stop-color: color-mix(in oklab, var(--wine-soft) 35%, var(--surface-2)); stop-opacity: 0; }
+  .shadow { fill: var(--ink); opacity: 0.1; }
   .tube { fill: color-mix(in oklab, var(--ink) 20%, var(--surface-2)); }
-  .tube-core { fill: color-mix(in oklab, var(--ink) 40%, var(--surface-2)); }
+  .tube-core { fill: color-mix(in oklab, var(--ink) 38%, var(--surface-2)); }
   .cap { fill: var(--ink); }
   .bolt { stroke: var(--muted); stroke-width: 2.4; stroke-linecap: round; }
-  .crack { fill: none; stroke: var(--wine); stroke-width: 1.4; stroke-linecap: round; opacity: 0.55; }
-  .drop { stroke: color-mix(in oklab, var(--ink) 25%, var(--surface-2)); stroke-width: 8; stroke-linecap: round; }
+  .drop { stroke: color-mix(in oklab, var(--ink) 25%, var(--surface-2)); stroke-width: 9; stroke-linecap: round; }
   .rack { fill: var(--teal); }
   .rack-side { fill: var(--teal-deep); }
   .rack-top { fill: color-mix(in oklab, var(--teal-line) 60%, var(--teal)); }
   .unit rect { fill: color-mix(in oklab, var(--teal-deep) 70%, black); }
-  .vent { stroke: var(--teal-line); stroke-width: 1.2; stroke-dasharray: 1.5 2.5; opacity: 0.6; }
+  .vent { stroke: var(--teal-line); stroke-width: 1.4; stroke-dasharray: 1.5 2.5; opacity: 0.6; }
   .led-ok { fill: color-mix(in oklab, var(--ok) 60%, var(--teal-line)); }
   .led-bad { fill: var(--bad); }
-  .screw { fill: var(--teal-line); opacity: 0.7; }
-  .door-frame { fill: var(--ink); opacity: 0.85; }
+  .door-frame { fill: color-mix(in oklab, var(--ink) 80%, var(--muted)); }
+  .door-side { fill: var(--ink); }
   .door { fill: color-mix(in oklab, var(--muted) 70%, var(--surface-2)); }
   .door-shade { fill: color-mix(in oklab, var(--ink) 30%, var(--muted)); }
   .knob { fill: var(--surface); }
-  .sign { fill: var(--surface); stroke: var(--ink); stroke-width: 1; }
-  .tag { font-family: var(--mono); font-size: 9.5px; fill: var(--ink); }
+  .sign { fill: var(--surface); }
+  .sign-depth { fill: color-mix(in oklab, var(--muted) 60%, var(--surface-2)); }
+  .tag { font-family: var(--mono); font-size: 10px; fill: var(--ink); }
   .bar { fill: var(--ink); }
   .post { fill: var(--ink); }
   .post-shade { fill: black; opacity: 0.3; }
-  .boom { fill: var(--surface); stroke: var(--ink); stroke-width: 1.4; }
-  .stripe { stroke: var(--bad); stroke-width: 6; }
+  .boom { fill: var(--surface); }
+  .stripe { stroke: var(--bad); stroke-width: 7; }
   .lamp { fill: var(--bad); }
-  .pk { fill: var(--surface); stroke: var(--ink); stroke-width: 1.3; }
+  .pk { fill: var(--surface); }
+  .pk-depth { fill: color-mix(in oklab, var(--muted) 60%, var(--surface-2)); }
   .pk-b { fill: color-mix(in oklab, var(--wine-soft) 45%, var(--surface)); }
-  .pk-c { fill: color-mix(in oklab, var(--teal-soft) 50%, var(--surface)); }
-  .pk-flap { fill: none; stroke: var(--ink); stroke-width: 1; opacity: 0.6; }
+  .pk-flap { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.7; }
   .lead { animation: SafetyFailClosed-nudge 3.6s cubic-bezier(0.32, 0.72, 0, 1) infinite; }
   .h-front { fill: color-mix(in oklab, var(--teal-soft) 40%, var(--surface-2)); }
   .h-side { fill: color-mix(in oklab, var(--teal-soft) 55%, var(--muted)); }
   .h-roof { fill: var(--wine); }
   .h-roof-side { fill: color-mix(in oklab, var(--wine) 75%, black); }
   .h-win { fill: var(--ink); }
-  .h-bar { stroke: color-mix(in oklab, var(--teal-soft) 40%, var(--surface-2)); stroke-width: 2; }
+  .h-bar { stroke: color-mix(in oklab, var(--teal-soft) 40%, var(--surface-2)); stroke-width: 2.4; }
   .h-door { fill: color-mix(in oklab, var(--wine) 60%, var(--muted)); }
   .chimney { fill: color-mix(in oklab, var(--wine) 80%, var(--ink)); }
-  .zz { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
-  .weed { fill: none; stroke: var(--ok); stroke-width: 1.6; stroke-linecap: round; }
+  .zz { fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
 
   @keyframes SafetyFailClosed-nudge {
     0%, 60%, 100% { transform: translateX(0); }

@@ -2,102 +2,119 @@
 // A rail junction: matched domain cards switch onto the amber track toward home, the rest run straight on the grey track to the cloud. Drawn for a var(--surface) tile.
 ---
 <svg class="ill" viewBox="0 0 480 360" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-  <!-- ground patch under the junction -->
-  <path class="patch" d="M10 262c60 -12 150 -6 250 -2s170 4 210 -6v52c-70 10 -160 6 -260 4S60 316 10 306z" />
-  <path class="grass" d="M40 300c-2 -4 -4 -6 -6 -7M40 300c0 -5 1 -8 3 -10M40 300c2 -3 4 -5 7 -5M300 314c-2 -4 -3 -5 -5 -6M300 314c1 -5 2 -7 4 -8M150 316c-1 -4 -3 -6 -5 -6M150 316c1 -4 3 -6 5 -6" />
+  <defs>
+    <!-- the ground fades into the tile at the bottom, so there is no band above the text -->
+    <linearGradient id="HowRules-ground" x1="0" y1="226" x2="0" y2="334" gradientUnits="userSpaceOnUse">
+      <stop class="HowRules-g0" offset="0" />
+      <stop class="HowRules-g1" offset="1" />
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(0 26)">
+  <!-- ground plane and the embankment home stands on -->
+  <path fill="url(#HowRules-ground)" d="M0 232c80 -6 170 2 260 0s150 -6 220 -4V334H0z" />
+  <path class="hill" d="M236 240c48 -2 72 -66 130 -78 40 -8 80 -6 114 -4V240z" />
+  <path class="hill-lit" d="M236 240c48 -2 72 -66 130 -78 40 -8 80 -6 114 -4v8c-34 -2 -72 -2 -110 6 -54 12 -80 66 -134 68z" />
+
+  <!-- contact shadows -->
+  <ellipse class="shadow" cx="104" cy="246" rx="34" ry="4" />
+  <ellipse class="shadow" cx="424" cy="168" rx="48" ry="5" />
+  <ellipse class="shadow" cx="436" cy="252" rx="42" ry="5" />
+  <ellipse class="shadow" cx="250" cy="294" rx="30" ry="4" />
 
   <!-- grey track: straight on -->
   <g class="track grey">
-    <path class="sleep" d="M0 236H404" />
-    <path class="rail" d="M0 236H404" />
-    <path class="bed" d="M0 236H404" />
+    <path class="sleep" d="M0 250H408" />
+    <path class="rail" d="M0 250H408" />
+    <path class="bed" d="M0 250H408" />
   </g>
-  <!-- amber track: the diverted branch -->
+  <!-- amber track: the diverted branch, up the embankment -->
   <g class="track amber">
-    <path class="sleep" d="M200 236C262 236 286 136 352 126H392" />
-    <path class="rail" d="M200 236C262 236 286 136 352 126H392" />
-    <path class="bed" d="M200 236C262 236 286 136 352 126H392" />
+    <path class="sleep" d="M196 250C258 250 290 166 350 160H404" />
+    <path class="rail" d="M196 250C258 250 290 166 350 160H404" />
+    <path class="bed" d="M196 250C258 250 290 166 350 160H404" />
   </g>
-  <!-- switch blade at the junction -->
-  <path class="blade" d="M196 230c18 0 32 -4 42 -14" />
+  <path class="blade" d="M194 244c18 0 32 -4 42 -14" />
 
   <!-- the rule board on its post: rows checked top to bottom -->
-  <path class="post" d="M96 226V148" />
-  <g transform="rotate(-3 96 112)">
-    <rect class="board-edge" x="44" y="76" width="110" height="78" rx="5" />
-    <rect class="board" x="40" y="72" width="110" height="78" rx="5" />
-    <circle class="r-on" cx="56" cy="92" r="5" /><path class="r-ln" d="M68 92h50" />
-    <circle class="r-on" cx="56" cy="111" r="5" /><path class="r-ln" d="M68 111h38" />
-    <circle class="r-off" cx="56" cy="130" r="5" /><path class="r-ln" d="M68 130h58" />
-    <path class="pointer" d="M132 86l-8 6 8 6z" />
+  <rect class="post-shade" x="104" y="130" width="4" height="116" />
+  <rect class="post" x="100" y="130" width="6" height="116" rx="1" />
+  <g transform="rotate(-3 104 92)">
+    <path class="board-side" d="M164 46l8 -5v90l-8 5z" />
+    <path class="board-top" d="M40 46l8 -5h124l-8 5z" />
+    <rect class="board" x="40" y="46" width="124" height="90" rx="4" />
+    <circle class="r-on" cx="58" cy="68" r="6" /><path class="r-ln" d="M72 68h56" />
+    <circle class="r-on" cx="58" cy="91" r="6" /><path class="r-ln" d="M72 91h42" />
+    <circle class="r-off" cx="58" cy="114" r="6" /><path class="r-ln" d="M72 114h64" />
+    <path class="pointer" d="M150 61l-9 7 9 7z" />
   </g>
 
-  <!-- home, top right -->
-  <g transform="rotate(2 420 100)">
-    <path class="h-side" d="M446 90l14 -8v52l-14 8z" />
-    <rect class="h-front" x="390" y="90" width="56" height="52" />
-    <path class="h-roof" d="M382 94l36 -32 36 32z" />
-    <path class="h-roof-side" d="M418 62l14 -8 36 30 -14 8z" />
-    <rect class="h-win" x="400" y="102" width="18" height="16" rx="1.5" />
-    <path class="h-bar" d="M409 102v16M400 110h18" />
-    <rect class="h-door" x="426" y="112" width="12" height="30" />
+  <!-- home, on top of the embankment -->
+  <g>
+    <path class="h-side" d="M446 104l16 -10v58l-16 10z" />
+    <rect class="h-front" x="384" y="104" width="62" height="58" />
+    <path class="h-roof" d="M376 108l40 -36 40 36z" />
+    <path class="h-roof-side" d="M416 72l16 -10 40 34 -16 10z" />
+    <rect class="h-win" x="394" y="118" width="20" height="18" rx="1.5" />
+    <path class="h-bar" d="M404 118v18M394 127h20" />
+    <rect class="h-door" x="424" y="128" width="13" height="34" />
   </g>
 
-  <!-- cloud, right -->
+  <!-- cloud at the end of the straight track -->
   <g class="cloud">
-    <path class="c-shade" d="M402 250c-12 0 -18 -10 -12 -20 4 -8 14 -10 20 -6 4 -14 22 -18 32 -8 10 -4 22 4 20 16 10 2 12 18 0 18z" />
-    <path class="c-light" d="M404 244c-8 0 -12 -8 -8 -14 4 -6 12 -6 16 -3 4 -12 20 -14 28 -6 8 -2 16 4 14 12z" />
+    <path class="c-shade" d="M410 252c-14 0 -20 -12 -13 -22 4 -8 15 -10 21 -6 4 -15 24 -19 34 -8 11 -4 24 4 22 17 11 2 13 19 0 19z" />
+    <path class="c-light" d="M412 245c-9 0 -13 -8 -9 -15 4 -6 13 -6 17 -3 4 -13 21 -15 30 -6 8 -2 17 4 15 12z" />
   </g>
 
-  <!-- the lever that throws the switch -->
-  <g class="box">
-    <path class="lv-side" d="M236 276l8 -5v20l-8 5z" />
-    <path class="lv-top" d="M200 276l8 -5h36l-8 5z" />
-    <rect class="lv-front" x="200" y="276" width="36" height="20" rx="1.5" />
-    <circle class="rivet" cx="205" cy="290" r="1.4" /><circle class="rivet" cx="231" cy="290" r="1.4" />
-  </g>
+  <!-- the lever box, set on the ground beside the junction -->
   <g class="lever">
-    <path class="lv-arm" d="M222 274l-14 -36" />
-    <circle class="lv-knob" cx="207" cy="236" r="6" />
+    <path class="lv-arm" d="M248 270l-16 -32" />
+    <circle class="lv-knob" cx="231" cy="236" r="6.5" />
   </g>
+  <path class="lv-side" d="M268 270l10 -6v24l-10 6z" />
+  <path class="lv-top" d="M232 270l10 -6h36l-10 6z" />
+  <rect class="lv-front" x="232" y="270" width="36" height="24" rx="1.5" />
+  <circle class="rivet" cx="237" cy="288" r="1.6" /><circle class="rivet" cx="263" cy="288" r="1.6" />
+  <path class="rod" d="M232 282c-14 0 -22 -8 -24 -22" />
 
   <!-- cards: queued, diverted, straight on -->
-  <g transform="rotate(-3 54 222)">
-    <rect class="card-edge" x="22" y="214" width="62" height="24" rx="4" />
-    <rect class="card" x="20" y="210" width="62" height="24" rx="4" />
-    <circle class="fav-b" cx="32" cy="222" r="4.5" /><path class="bar" d="M42 222h30" />
+  <g transform="rotate(-3 54 236)">
+    <rect class="card-depth" x="23" y="221" width="62" height="24" rx="4" />
+    <rect class="card" x="20" y="224" width="62" height="24" rx="4" />
+    <circle class="fav-b" cx="32" cy="236" r="4.5" /><path class="bar" d="M42 236h30" />
   </g>
-  <g transform="rotate(4 128 220)">
-    <rect class="card-edge" x="98" y="212" width="62" height="24" rx="4" />
-    <rect class="card" x="96" y="208" width="62" height="24" rx="4" />
-    <circle class="fav-a" cx="108" cy="220" r="4.5" /><path class="bar" d="M118 220h26" />
+  <g transform="rotate(3 132 236)">
+    <rect class="card-depth" x="103" y="221" width="62" height="24" rx="4" />
+    <rect class="card" x="100" y="224" width="62" height="24" rx="4" />
+    <circle class="fav-a" cx="112" cy="236" r="4.5" /><path class="bar" d="M122 236h26" />
   </g>
-  <g transform="rotate(-38 282 180)">
-    <rect class="card-edge" x="244" y="172" width="90" height="26" rx="4" />
-    <rect class="card card-home" x="242" y="168" width="90" height="26" rx="4" />
-    <circle class="fav-a" cx="253" cy="181" r="4.5" />
-    <text class="tag" x="261" y="185">reddit.com</text>
+  <g transform="rotate(-40 288 196)">
+    <rect class="card-depth" x="246" y="180" width="90" height="26" rx="4" />
+    <rect class="card card-home" x="243" y="183" width="90" height="26" rx="4" />
+    <circle class="fav-a" cx="255" cy="196" r="4.5" />
+    <text class="tag" x="263" y="200">reddit.com</text>
   </g>
-  <g transform="rotate(-6 346 122)">
-    <rect class="card-edge" x="320" y="116" width="54" height="22" rx="4" />
-    <rect class="card card-home" x="318" y="112" width="54" height="22" rx="4" />
-    <circle class="fav-a" cx="328" cy="123" r="4" /><path class="bar" d="M336 123h26" />
+  <g transform="rotate(-4 362 148)">
+    <rect class="card-depth" x="337" y="135" width="54" height="22" rx="4" />
+    <rect class="card card-home" x="334" y="138" width="54" height="22" rx="4" />
+    <circle class="fav-a" cx="345" cy="149" r="4" /><path class="bar" d="M353 149h26" />
   </g>
-  <g transform="rotate(1.5 330 222)">
-    <rect class="card-edge" x="294" y="214" width="88" height="26" rx="4" />
-    <rect class="card" x="292" y="210" width="88" height="26" rx="4" />
-    <circle class="fav-b" cx="303" cy="223" r="4.5" />
-    <text class="tag" x="311" y="227">github.com</text>
+  <g transform="rotate(1.5 336 236)">
+    <rect class="card-depth" x="297" y="221" width="88" height="26" rx="4" />
+    <rect class="card" x="294" y="224" width="88" height="26" rx="4" />
+    <circle class="fav-b" cx="305" cy="237" r="4.5" />
+    <text class="tag" x="313" y="241">github.com</text>
   </g>
-
-  <!-- a stray pebble or two -->
-  <path class="pebble" d="M156 262c2 -3 6 -3 7 0zM350 274c2 -2 5 -2 6 0zM96 282c1 -2 4 -2 5 0z" />
+  </g>
 </svg>
 
 <style>
   .ill { display: block; width: 100%; height: auto; }
-  .patch { fill: var(--surface-2); }
-  .grass { fill: none; stroke: var(--ok); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0.6; }
+  .HowRules-g0 { stop-color: var(--surface-2); }
+  .HowRules-g1 { stop-color: var(--surface-2); stop-opacity: 0; }
+  .hill { fill: color-mix(in oklab, var(--muted) 18%, var(--surface-2)); }
+  .hill-lit { fill: var(--surface-2); }
+  .shadow { fill: var(--ink); opacity: 0.1; }
   .track path { fill: none; }
   .sleep { stroke-width: 26; stroke-dasharray: 5 9; }
   .rail { stroke-width: 16; stroke-linecap: butt; }
@@ -109,37 +126,39 @@
   .amber .rail { stroke: color-mix(in oklab, var(--amber) 55%, var(--ink)); }
   .amber .bed { stroke: var(--amber); }
   .blade { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+  .post { fill: var(--muted); }
+  .post-shade { fill: var(--ink); opacity: 0.5; }
+  .board { fill: var(--teal); }
+  .board-side { fill: var(--teal-deep); }
+  .board-top { fill: color-mix(in oklab, var(--teal-line) 55%, var(--teal)); }
+  .r-on { fill: var(--amber); }
+  .r-off { fill: var(--teal-line); }
+  .r-ln { stroke: var(--teal-soft); stroke-width: 3; stroke-linecap: round; opacity: 0.7; }
+  .pointer { fill: var(--cream); }
   .h-front { fill: color-mix(in oklab, var(--teal-soft) 45%, var(--surface)); }
-  .h-side { fill: color-mix(in oklab, var(--teal-soft) 60%, var(--muted)); }
+  .h-side { fill: color-mix(in oklab, var(--teal-soft) 55%, var(--muted)); }
   .h-roof { fill: var(--wine); }
   .h-roof-side { fill: color-mix(in oklab, var(--wine) 70%, black); }
-  .h-win { fill: var(--amber); stroke: color-mix(in oklab, var(--amber) 40%, var(--wine)); stroke-width: 1; }
-  .h-bar { stroke: color-mix(in oklab, var(--amber) 40%, var(--wine)); stroke-width: 1.4; }
+  .h-win { fill: var(--amber); }
+  .h-bar { stroke: color-mix(in oklab, var(--amber) 40%, var(--wine)); stroke-width: 1.6; }
   .h-door { fill: var(--teal); }
   .c-shade { fill: color-mix(in oklab, var(--muted) 35%, var(--surface-2)); }
   .c-light { fill: var(--surface); }
   .lv-front { fill: var(--teal); }
   .lv-side { fill: var(--teal-deep); }
-  .lv-top { fill: color-mix(in oklab, var(--teal-line) 60%, var(--teal)); }
+  .lv-top { fill: color-mix(in oklab, var(--teal-line) 55%, var(--teal)); }
   .rivet { fill: var(--teal-line); }
+  .rod { fill: none; stroke: var(--muted); stroke-width: 2.4; stroke-linecap: round; }
   .lv-arm { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
   .lv-knob { fill: var(--wine); }
-  .lever { transform-origin: 222px 274px; animation: HowRules-rock 5s cubic-bezier(0.32, 0.72, 0, 1) infinite; }
-  .card { fill: var(--surface); stroke: var(--ink); stroke-width: 1.2; }
+  .lever { transform-origin: 248px 270px; animation: HowRules-rock 5s cubic-bezier(0.32, 0.72, 0, 1) infinite; }
+  .card { fill: var(--surface); }
   .card-home { fill: color-mix(in oklab, var(--amber) 22%, var(--surface)); }
-  .card-edge { fill: var(--ink); opacity: 0.2; }
+  .card-depth { fill: color-mix(in oklab, var(--muted) 60%, var(--surface-2)); }
   .fav-a { fill: var(--wine); }
   .fav-b { fill: var(--teal); }
   .bar { stroke: var(--muted); stroke-width: 3; stroke-linecap: round; opacity: 0.45; }
   .tag { font-family: var(--mono); font-size: 10.5px; fill: var(--ink); }
-  .post { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
-  .board { fill: var(--teal); }
-  .board-edge { fill: var(--teal-deep); }
-  .r-on { fill: var(--amber); }
-  .r-off { fill: var(--teal-line); }
-  .r-ln { stroke: var(--teal-soft); stroke-width: 3; stroke-linecap: round; opacity: 0.7; }
-  .pointer { fill: var(--cream); }
-  .pebble { fill: var(--muted); opacity: 0.5; }
 
   @keyframes HowRules-rock {
     0%, 100% { transform: rotate(0deg); }

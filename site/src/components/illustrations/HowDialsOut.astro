@@ -7,6 +7,14 @@
       <stop offset="0" stop-color="var(--amber)" stop-opacity="0.5" />
       <stop offset="1" stop-color="var(--amber)" stop-opacity="0" />
     </radialGradient>
+    <!-- ground and hill fade into the tile towards the right, where the text sits -->
+    <linearGradient id="HowDialsOut-fade" x1="0" y1="0" x2="640" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0.72" stop-color="white" />
+      <stop offset="1" stop-color="white" stop-opacity="0" />
+    </linearGradient>
+    <mask id="HowDialsOut-fade-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="320">
+      <rect width="640" height="320" fill="url(#HowDialsOut-fade)" />
+    </mask>
   </defs>
 
   <g class="star">
@@ -17,8 +25,14 @@
   <path class="moon" d="M238 24a14 14 0 1 0 16 20a11 11 0 1 1 -16 -20z" />
 
   <!-- hills and ground -->
-  <path class="hill" d="M340 290c40 -40 120 -60 180 -58s90 20 120 30V320H340z" />
-  <path class="ground" d="M0 286c90 -8 180 4 300 0s220 -6 340 2V320H0z" />
+  <g mask="url(#HowDialsOut-fade-mask)">
+    <path class="hill" d="M300 292c50 -44 140 -66 210 -62s100 22 130 34V320H300z" />
+    <path class="ground" d="M0 286c90 -8 180 4 300 0s220 -6 340 2V320H0z" />
+  </g>
+  <!-- contact shadows, one per standing object -->
+  <ellipse class="shadow" cx="124" cy="291" rx="78" ry="7" />
+  <ellipse class="shadow" cx="532" cy="283" rx="60" ry="6" />
+  <ellipse class="shadow" cx="224" cy="289" rx="20" ry="3" />
 
   <!-- VPS rack, right, standing a touch off-true -->
   <g transform="rotate(1.5 520 180)">
@@ -37,7 +51,7 @@
     <circle class="screw" cx="484" cy="268" r="1.5" /><circle class="screw" cx="556" cy="268" r="1.5" />
   </g>
   <!-- cable dropping off the back of the rack -->
-  <path class="slack" d="M578 210c14 10 10 34 26 46s14 26 10 34" />
+  <path class="slack" d="M578 210c14 10 10 34 22 46s8 20 4 28" />
 
   <!-- the tunnel, outbound from home -->
   <path class="tube-shell" d="M166 156C206 70 364 40 476 112" />
@@ -89,6 +103,7 @@
   .moon { fill: var(--cream); opacity: 0.85; }
   .hill { fill: color-mix(in oklab, var(--teal) 55%, var(--teal-deep)); }
   .ground { fill: color-mix(in oklab, var(--teal) 80%, var(--teal-deep)); }
+  .shadow { fill: color-mix(in oklab, var(--teal-deep) 60%, black); opacity: 0.55; }
   .rack { fill: color-mix(in oklab, var(--teal-soft) 30%, var(--teal)); }
   .rack-side { fill: color-mix(in oklab, var(--teal) 60%, black); }
   .rack-top { fill: color-mix(in oklab, var(--teal-line) 70%, var(--teal)); }

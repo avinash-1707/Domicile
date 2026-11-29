@@ -2,64 +2,61 @@
 // A one-time join ticket, punched, with its stub torn off and falling away. Drawn for a var(--surface) tile.
 ---
 <svg class="ill" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-  <!-- ticket body, tilted -->
-  <g transform="rotate(-8 130 140)">
-    <path class="t-shadow" d="M44 108h150l-4 7 4 7 -4 7 4 7 -4 7 4 7 -4 7 4 7v20H44z" transform="translate(5 7)" />
-    <path class="t-body" d="M40 104h150l-4 7 4 7 -4 7 4 7 -4 7 4 7 -4 7 4 7 -4 7v20H40z" />
-    <rect class="t-band" x="40" y="104" width="22" height="88" />
-    <circle class="punch" cx="51" cy="122" r="4.5" />
-    <circle class="punch" cx="51" cy="174" r="4.5" />
-    <!-- code as chunky tiles -->
-    <g class="code">
-      <rect x="74" y="128" width="16" height="22" rx="2" /><rect x="94" y="128" width="16" height="22" rx="2" />
-      <rect x="114" y="128" width="16" height="22" rx="2" /><rect x="138" y="128" width="16" height="22" rx="2" />
-      <rect x="158" y="128" width="16" height="22" rx="2" />
+  <ellipse class="shadow" cx="150" cy="250" rx="86" ry="9" />
+
+  <g transform="translate(150 246) scale(0.81) translate(-149.8 -246.4)">
+    <!-- ticket body, tilted; the darker copy behind is its card thickness -->
+    <g transform="rotate(-20 130 160)">
+      <path class="t-depth" d="M43 111h150l-4 7 4 7 -4 7 4 7 -4 7 4 7 -4 7 4 7 -4 7v20H43z" />
+      <path class="t-body" d="M40 114h150l-4 7 4 7 -4 7 4 7 -4 7 4 7 -4 7 4 7 -4 7v20H40z" />
+      <rect class="t-band" x="40" y="114" width="22" height="88" />
+      <circle class="punch" cx="51" cy="132" r="4.5" />
+      <circle class="punch" cx="51" cy="184" r="4.5" />
+      <g class="code">
+        <rect x="74" y="138" width="16" height="22" rx="2" /><rect x="94" y="138" width="16" height="22" rx="2" />
+        <rect x="114" y="138" width="16" height="22" rx="2" /><rect x="138" y="138" width="16" height="22" rx="2" />
+        <rect x="158" y="138" width="16" height="22" rx="2" />
+      </g>
+      <g class="glyph"><text x="82" y="154">K</text><text x="102" y="154">7</text><text x="122" y="154">Q</text><text x="146" y="154">2</text><text x="166" y="154">M</text></g>
+      <path class="rule" d="M74 176h60M74 186h36" />
+      <g transform="rotate(-12 156 182)">
+        <rect class="stamp" x="134" y="171" width="46" height="22" rx="4" />
+        <text class="stamp-t" x="143" y="186">used</text>
+      </g>
     </g>
-    <g class="glyph"><text x="82" y="144">K</text><text x="102" y="144">7</text><text x="122" y="144">Q</text><text x="146" y="144">2</text><text x="166" y="144">M</text></g>
-    <path class="rule" d="M74 164h64M74 172h40" />
-    <!-- used stamp -->
-    <g transform="rotate(-14 150 172)">
-      <rect class="stamp" x="128" y="160" width="46" height="22" rx="4" />
-      <text class="stamp-t" x="137" y="175">used</text>
+
+    <!-- torn stub, falling -->
+    <path class="fall" d="M206 120c6 8 8 14 8 22M226 118c4 8 4 14 2 20" />
+    <g class="stub">
+      <g transform="rotate(24 232 194)">
+        <path class="t-depth" d="M211 155l-4 7 4 7 -4 7 4 7 -4 7 4 7 -4 7 4 7 -4 7v20h48v-88z" />
+        <path class="t-body t-stub" d="M208 158l-4 7 4 7 -4 7 4 7 -4 7 4 7 -4 7 4 7 -4 7v20h48v-88z" />
+        <circle class="punch" cx="232" cy="180" r="4" />
+        <path class="rule" d="M218 202h24M218 212h16" />
+      </g>
     </g>
   </g>
-
-  <!-- torn stub, falling -->
-  <g class="stub">
-    <g transform="rotate(22 236 186)">
-      <path class="t-body t-stub" d="M212 146l-4 7 4 7 -4 7 4 7 -4 7 4 7 -4 7 4 7 -4 7v20h48v-88z" />
-      <circle class="punch" cx="236" cy="168" r="4" />
-      <path class="rule" d="M222 190h24M222 198h16" />
-    </g>
-  </g>
-  <path class="fall" d="M232 120c4 6 6 10 6 16M252 124c2 6 2 10 0 14" />
-  <!-- paper crumbs from the tear -->
-  <path class="crumb" d="M200 222l4 2 -2 4zM214 238l3 1 -1 3zM190 236l3 -1 0 3z" />
-
-  <ellipse class="shadow" cx="122" cy="248" rx="80" ry="6" />
-  <ellipse class="shadow" cx="246" cy="268" rx="26" ry="4" />
 </svg>
 
 <style>
   .ill { display: block; width: 100%; height: auto; }
-  .t-shadow { fill: var(--ink); opacity: 0.1; }
-  .t-body { fill: var(--wine-soft); stroke: var(--wine); stroke-width: 1.4; stroke-linejoin: round; }
+  .shadow { fill: var(--ink); opacity: 0.1; }
+  .t-depth { fill: color-mix(in oklab, var(--wine) 75%, var(--wine-soft)); }
+  .t-body { fill: var(--wine-soft); }
   .t-stub { fill: color-mix(in oklab, var(--wine-soft) 80%, var(--surface)); }
   .t-band { fill: var(--wine); }
-  .punch { fill: var(--surface); stroke: var(--wine); stroke-width: 1; }
-  .code rect { fill: var(--surface); stroke: color-mix(in oklab, var(--wine) 50%, var(--wine-soft)); stroke-width: 1; }
+  .punch { fill: var(--surface); }
+  .code rect { fill: var(--surface); }
   .glyph { font-family: var(--mono); font-size: 13px; fill: var(--wine); text-anchor: middle; }
   .rule { stroke: var(--wine); stroke-width: 2; stroke-linecap: round; opacity: 0.35; }
   .stamp { fill: none; stroke: var(--bad); stroke-width: 2; }
   .stamp-t { font-family: var(--mono); font-size: 12px; fill: var(--bad); }
-  .fall { fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-linecap: round; stroke-dasharray: 2 4; }
-  .crumb { fill: var(--wine-soft); stroke: var(--wine); stroke-width: 0.8; }
-  .shadow { fill: var(--ink); opacity: 0.08; }
-  .stub { transform-origin: 214px 150px; animation: SafetyJoinCode-swing 4.2s ease-in-out infinite; }
+  .fall { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 2 5; opacity: 0.6; }
+  .stub { transform-origin: 212px 160px; animation: SafetyJoinCode-swing 4.2s ease-in-out infinite; }
 
   @keyframes SafetyJoinCode-swing {
     0%, 100% { transform: rotate(0deg) translateY(0); }
-    50% { transform: rotate(5deg) translateY(4px); }
+    50% { transform: rotate(4deg) translateY(3px); }
   }
   @media (prefers-reduced-motion: reduce) {
     .stub { animation: none; }

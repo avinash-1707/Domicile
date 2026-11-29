@@ -7,6 +7,11 @@
       <stop offset="0" stop-color="var(--amber)" stop-opacity="0.55" />
       <stop offset="1" stop-color="var(--amber)" stop-opacity="0" />
     </radialGradient>
+    <!-- one ground, fading into the tile at the bottom so there is no seam above the text -->
+    <linearGradient id="SafetyLanDeny-ground" x1="0" y1="350" x2="0" y2="400" gradientUnits="userSpaceOnUse">
+      <stop class="SafetyLanDeny-g0" offset="0" />
+      <stop class="SafetyLanDeny-g1" offset="1" />
+    </linearGradient>
   </defs>
 
   <!-- sky -->
@@ -27,8 +32,8 @@
   </g>
 
   <!-- ground -->
-  <path class="ground" d="M0 356c60 -6 120 4 190 0s150 -8 240 -2 140 6 210 -2V400H0z" />
-  <path class="ground-dark" d="M0 380c90 -4 180 6 300 2s220 -6 340 0V400H0z" />
+  <path fill="url(#SafetyLanDeny-ground)" d="M0 356c60 -6 120 4 190 0s150 -8 240 -2 140 6 210 -2V400H0z" />
+  <ellipse class="shadow" cx="380" cy="362" rx="250" ry="10" />
 
   <!-- house shell: side wall and back roof plane give the 3/4 turn -->
   <path class="side" d="M560 186 600 166V340L560 360z" />
@@ -87,6 +92,10 @@
     <!-- window with a sliver of night -->
     <rect class="win" x="468" y="222" width="46" height="34" rx="2" />
     <path class="win-bar" d="M491 222v34M468 239h46" />
+    <!-- a plaque on the wall names the room -->
+    <rect class="plaque-depth" x="418" y="211" width="38" height="18" rx="2" />
+    <rect class="plaque" x="416" y="213" width="38" height="18" rx="2" />
+    <text class="tag" x="423" y="226">LAN</text>
     <!-- router on a wall shelf -->
     <rect class="shelf" x="348" y="252" width="66" height="5" rx="1.5" />
     <path class="dev-top" d="M356 246h44l6 -4h-44z" />
@@ -118,7 +127,6 @@
     <path class="leaf leaf-2" d="M354 320c-2 -12 2 -22 8 -26 2 10 -2 18 -8 26z" />
   </g>
 
-  <text class="tag" x="300" y="191">LAN</text>
 </svg>
 
 <style>
@@ -128,8 +136,11 @@
   .globe { fill: color-mix(in oklab, var(--teal-line) 55%, var(--teal)); }
   .globe-shade { fill: var(--teal); opacity: 0.55; }
   .globe-ln { fill: none; stroke: var(--teal-deep); stroke-width: 1.1; opacity: 0.55; }
-  .ground { fill: color-mix(in oklab, var(--teal) 70%, var(--teal-deep)); }
-  .ground-dark { fill: color-mix(in oklab, var(--teal-deep) 70%, black); opacity: 0.6; }
+  .SafetyLanDeny-g0 { stop-color: color-mix(in oklab, var(--teal) 70%, var(--teal-deep)); }
+  .SafetyLanDeny-g1 { stop-color: color-mix(in oklab, var(--teal) 70%, var(--teal-deep)); stop-opacity: 0; }
+  .shadow { fill: color-mix(in oklab, var(--teal-deep) 60%, black); opacity: 0.55; }
+  .plaque { fill: var(--cream); }
+  .plaque-depth { fill: color-mix(in oklab, var(--teal-soft) 50%, var(--teal)); }
   .front { fill: color-mix(in oklab, var(--teal-soft) 30%, var(--teal)); }
   .side { fill: color-mix(in oklab, var(--teal) 75%, black); }
   .roof { fill: color-mix(in oklab, var(--wine) 80%, var(--wine-soft)); }
@@ -176,7 +187,7 @@
   .pot { fill: color-mix(in oklab, var(--bad) 60%, var(--wine-soft)); }
   .leaf { fill: color-mix(in oklab, var(--ok) 80%, var(--teal-line)); }
   .leaf-2 { fill: color-mix(in oklab, var(--ok) 60%, black); }
-  .tag { font-family: var(--mono); font-size: 13px; fill: var(--cream); letter-spacing: 0.04em; opacity: 0.8; }
+  .tag { font-family: var(--mono); font-size: 11px; fill: var(--teal-deep); letter-spacing: 0.04em; }
 
   @keyframes SafetyLanDeny-pulse {
     0%, 100% { opacity: 0.55; transform: scale(0.92); }
