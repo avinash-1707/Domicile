@@ -618,8 +618,18 @@ p code, li code, dd code { background: rgb(12 66 67 / 0.08); padding: 1px var(--
 .faq-item { border-bottom: 1px solid var(--line); }
 .faq-item summary { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-4); padding-block: var(--sp-5); cursor: pointer; list-style: none; }
 .faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary::after { content: "+"; flex: none; font-family: var(--mono); font-size: 20px; line-height: 24px; color: var(--muted); transition: transform 200ms var(--ease-out); }
+.faq-item summary::after { content: "+"; flex: none; font-family: var(--mono); font-size: 20px; line-height: 24px; color: var(--muted); transition: transform 320ms var(--ease-fluid); }
 .faq-item[open] summary::after { transform: rotate(45deg); }
+/* the answer's height eases open and shut where the browser can animate to auto; elsewhere it still fades in */
+.faq-list { interpolate-size: allow-keywords; }
+.faq-item::details-content { block-size: 0; overflow: clip; transition: block-size 320ms var(--ease-fluid), content-visibility 320ms allow-discrete; }
+.faq-item[open]::details-content { block-size: auto; }
+.faq-item p { opacity: 0; translate: 0 -6px; transition: opacity 220ms ease, translate 320ms var(--ease-fluid); }
+.faq-item[open] p { opacity: 1; translate: 0 0; }
+@starting-style { .faq-item[open] p { opacity: 0; translate: 0 -6px; } }
+@media (prefers-reduced-motion: reduce) {
+  .faq-item::details-content, .faq-item p { transition: none; }
+}
 .faq-item summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; border-radius: 4px; }
 .section .faq-item h3 { margin: 0; font-size: 18px; line-height: 26px; }
 .faq-item p { margin: 0 0 var(--sp-5); max-width: 680px; font-size: 16px; line-height: 24px; color: var(--muted); }
