@@ -244,6 +244,11 @@ const footerColumns = [
         }, 2500);
       })();
     </script>
+    <!-- Vercel Web Analytics: cookieless page views. Served by Vercel once Analytics is enabled for the project; 404s harmlessly in local dev. -->
+    <script is:inline>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script is:inline defer src="/_vercel/insights/script.js"></script>
     <noscript><style>[data-reveal]{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}</style></noscript>
   </head>
   <body>
